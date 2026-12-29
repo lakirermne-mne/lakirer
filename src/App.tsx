@@ -14,6 +14,7 @@ import { Process } from './sections/Process'
 import { Services } from './sections/Services'
 import { Technology } from './sections/Technology'
 import { FloatingContact } from './ui/FloatingContact'
+import { ViberHelp } from './ui/ViberHelp'
 import { useReveal } from './ui/motion'
 
 export interface Paint {
@@ -54,6 +55,7 @@ export function App() {
       </main>
       <Footer />
       <FloatingContact />
+      <ViberHelp />
     </>
   )
 }

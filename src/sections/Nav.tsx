@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { BUSINESS, STUDIO } from '../config'
 import { tel, viber, whatsapp } from '../links'
 import { Logo } from '../ui/Logo'
-import { IconClose, IconInstagram, IconPhone, IconViber, IconWhatsApp } from '../ui/primitives'
+import { AppIcon, IconClose, IconInstagram, IconPhone } from '../ui/primitives'
 
 export const LINKS = [
   ['#studio', 'Studio'],
@@ -81,16 +81,16 @@ export function Nav() {
               </li>
             ))}
           </ul>
-          <ul className="wrap grid grid-cols-2 gap-x-4 gap-y-1 py-5 text-[1.050rem] whitespace-nowrap">
+          <ul className="wrap grid grid-cols-[1.250fr_1fr] gap-x-3 gap-y-1 py-5 text-[1.050rem] whitespace-nowrap">
             {[
               { href: tel, name: BUSINESS.phoneDisplay, icon: <IconPhone /> },
-              { href: whatsapp(), name: 'WhatsApp', icon: <IconWhatsApp />, external: true },
-              { href: viber, name: 'Viber', icon: <IconViber /> },
+              { href: whatsapp(), name: 'WhatsApp', icon: <AppIcon app="whatsapp" />, external: true },
+              { href: viber, name: 'Viber', icon: <AppIcon app="viber" /> },
               { href: BUSINESS.instagram, name: BUSINESS.instagramDisplay, icon: <IconInstagram />, external: true },
             ].map((l) => (
               <li key={l.name}>
                 <a href={l.href} {...(l.external && { target: '_blank', rel: 'noopener noreferrer' })} className="inline-flex min-h-11 items-center gap-2.5">
-                  {l.icon} {l.name}
+                  <span className="grid size-7 shrink-0 place-items-center">{l.icon}</span> {l.name}
                 </a>
               </li>
             ))}

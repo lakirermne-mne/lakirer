@@ -1,6 +1,6 @@
 import { BUSINESS } from '../config'
 import { directions, mapEmbed, tel, viber, whatsapp } from '../links'
-import { Button, IconInstagram, IconPhone, IconPin, IconViber, IconWhatsApp } from '../ui/primitives'
+import { AppIcon, Button, IconInstagram, IconPhone, IconPin } from '../ui/primitives'
 
 export function Contact() {
   return (
@@ -27,11 +27,11 @@ export function Contact() {
               </a>
             </p>
             <div className="grid max-w-[440px] grid-cols-2 gap-2.5">
-              <Button href={whatsapp()} target="_blank" rel="noopener noreferrer" look="whatsapp">
-                <IconWhatsApp /> WhatsApp
+              <Button href={whatsapp()} target="_blank" rel="noopener noreferrer" look="chat">
+                <AppIcon app="whatsapp" /> WhatsApp
               </Button>
-              <Button href={viber} look="viber">
-                <IconViber /> Viber
+              <Button href={viber} look="chat">
+                <AppIcon app="viber" /> Viber
               </Button>
               <Button href={directions} target="_blank" rel="noopener noreferrer">
                 <IconPin /> Navigacija
