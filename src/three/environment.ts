@@ -41,7 +41,7 @@ const RIGS: Record<LightId, { room: string; floor: string; panels: Panel[] }> = 
   },
 }
 
-export function buildEnvironment(pmrem: THREE.PMREMGenerator, id: LightId) {
+export function buildEnvironment(pmrem: THREE.PMREMGenerator, id: LightId, size = 512) {
   const rig = RIGS[id]
   const scene = new THREE.Scene()
   const disposables: { dispose(): void }[] = []
@@ -61,7 +61,7 @@ export function buildEnvironment(pmrem: THREE.PMREMGenerator, id: LightId) {
     scene.add(mesh)
     disposables.push(mesh.geometry, material)
   }
-  const target = pmrem.fromScene(scene, 0.012, 0.1, 40, { size: 512 })
+  const target = pmrem.fromScene(scene, 0.012, 0.1, 40, { size })
   disposables.forEach((d) => d.dispose())
   return target.texture
 }

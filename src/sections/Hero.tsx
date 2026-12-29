@@ -72,7 +72,7 @@ export function Hero({ paint, onChange }: { paint: Paint; onChange: (p: Partial<
 
   return (
     <section ref={root} id="studio" className="flex min-h-svh flex-col overflow-clip pt-[72px] lg:h-svh lg:max-h-[1100px] lg:min-h-[700px]">
-      <div className="wrap relative z-10 grid gap-5 pt-5 lg:pointer-events-none lg:grid-cols-[1fr_minmax(0,23rem)] lg:items-start lg:gap-10 lg:pt-8">
+      <div className="wrap relative z-10 grid gap-3 pt-3 lg:gap-5 lg:pointer-events-none lg:grid-cols-[1fr_minmax(0,23rem)] lg:items-start lg:gap-10 lg:pt-8">
         <h1 className="display text-[clamp(2.5rem,6.4vw,6.2rem)]">
           {['Kao da se', 'ništa nije desilo.'].map((l) => (
             <span key={l} className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
@@ -86,14 +86,14 @@ export function Hero({ paint, onChange }: { paint: Paint; onChange: (p: Partial<
           <p className="max-w-[40ch] text-[#c9cad0]">Lazar Mujović, preko 10 godina u limariji, lakiranju i korekciji laka. Od gradskih do luksuznih automobila.</p>
           <div className="mt-5 hidden gap-3 lg:flex">
             <Button href="#procjena" look="paint">
-              Izračunaj cijenu <IconArrow />
+              Zatraži brzu procjenu <IconArrow />
             </Button>
           </div>
-          {status !== 'failed' && <p className="mt-5 hidden text-[0.95rem] text-ash lg:block">Prevucite auto da ga okrenete.</p>}
+          {status !== 'failed' && <p className="mt-5 hidden text-[0.95rem] text-ash lg:block">Okrenite auto i isprobajte boje i finiše: visoki sjaj, metalik, mat i perla.</p>}
         </div>
       </div>
 
-      <div className="relative h-[clamp(250px,38svh,430px)] lg:absolute lg:inset-x-0 lg:top-[14%] lg:bottom-0 lg:h-auto">
+      <div className="relative h-[clamp(200px,30svh,460px)] lg:absolute lg:inset-x-0 lg:top-[14%] lg:bottom-0 lg:h-auto">
         <canvas
           ref={canvas}
           tabIndex={0}
@@ -111,8 +111,8 @@ export function Hero({ paint, onChange }: { paint: Paint; onChange: (p: Partial<
       </div>
 
       <div className="wrap relative z-10 mt-auto pb-5 lg:pointer-events-none lg:pb-8">
-        {status !== 'failed' && <p className={`mb-3 text-center text-[0.95rem] text-ash lg:hidden transition-opacity duration-700 ${hint ? '' : 'opacity-0'}`}>Prevucite auto da ga okrenete</p>}
-        <div data-fade className="glass mx-auto grid max-w-[1080px] gap-4 rounded-[26px] p-4 lg:pointer-events-auto lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-6 lg:px-6">
+        {status !== 'failed' && <p className={`mb-2.5 text-center text-[0.95rem] text-ash lg:hidden`}>{hint ? 'Prevucite prstom da okrenete auto' : 'Isprobajte boje i finiše: sjaj, metalik, mat, perla'}</p>}
+        <div data-fade className="glass mx-auto grid max-w-[1080px] gap-3 rounded-[26px] p-3.5 lg:pointer-events-auto lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-6 lg:px-6">
           <div>
             <p aria-live="polite" className="mb-1.5 text-[0.95rem]">
               <span className="text-ash">Boja: </span>
@@ -174,7 +174,7 @@ export function Hero({ paint, onChange }: { paint: Paint; onChange: (p: Partial<
           </div>
         </div>
         <Button href="#procjena" look="paint" className="mt-4 flex w-full lg:hidden">
-          Izračunaj cijenu popravke <IconArrow />
+          Zatraži brzu procjenu <IconArrow />
         </Button>
       </div>
     </section>

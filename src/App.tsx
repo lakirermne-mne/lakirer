@@ -45,13 +45,13 @@ export function App() {
       <main ref={main}>
         <Hero paint={paint} onChange={(p) => setPaint((old) => ({ ...old, ...p }))} />
         <BeforeAfter />
-        <Estimator selection={selection} onChange={setSelection} />
+        <Estimator selection={selection} onChange={setSelection} company={company} onCompany={setCompany} paint={paint} />
         <Services paint={paint} />
         <Technology paint={paint} />
         <Process />
         <Master />
         <Fleet onRequest={() => setCompany(true)} />
-        <Contact company={company} onCompany={setCompany} selection={selection} paint={paint} onClear={() => setSelection(EMPTY)} />
+        <Contact />
         <Partners />
       </main>
       <Footer />

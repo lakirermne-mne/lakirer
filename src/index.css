@@ -46,6 +46,7 @@ html {
 }
 body {
   margin: 0;
+  overflow-wrap: break-word;
   background: var(--color-ink);
   color: var(--color-silver);
   font-family: var(--font-sans);
@@ -185,7 +186,8 @@ section[id] {
 }
 
 /* Paneli auta u kalkulatoru */
-.panel path {
+.panel path,
+.panel circle {
   fill: #1d1f23;
   stroke: #4a4d55;
   stroke-width: 1.4;
@@ -199,16 +201,14 @@ section[id] {
   outline: none;
 }
 @media (hover: hover) {
-  .panel:hover path {
+  .panel:hover path,
+  .panel:hover circle {
     fill: #2c2f35;
     stroke: #8a8d96;
   }
 }
-.panel:focus-visible path {
-  stroke: #fff;
-  stroke-width: 2.6;
-}
-.panel[aria-checked='true'] path {
+.panel[data-on='true'] path,
+.panel[data-on='true'] circle {
   fill: var(--paint);
   stroke: #fff;
 }

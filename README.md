@@ -19,7 +19,7 @@ npm run preview  # pregled gotovog sajta
 
 | Podatak | Fajl |
 | --- | --- |
-| Telefon, adresa, boje u studiju, adresa servisa za formu | `src/config.ts` |
+| Telefon, adresa, boje u studiju | `src/config.ts` |
 | Cijene i dijelovi u kalkulatoru | `src/estimate.ts` |
 | Telefon i adresa za Google (strukturirani podaci) | `index.html` |
 | Partneri | `src/sections/Partners.tsx` |
@@ -28,10 +28,18 @@ npm run preview  # pregled gotovog sajta
 
 Telefon `+382 67 000 000` je privremen. Zamijeniti ga u `src/config.ts` i u `index.html` (dva mjesta).
 
-## Forma
+## Forma i slanje emaila
 
-Kad je `formEndpoint` prazan, forma otvara gotovu WhatsApp poruku, a fotografije korisnik dodaje u razgovoru.
-Kad se upiše adresa servisa (npr. Formspree), zahtjev i fotografije se šalju direktno.
+Zahtjev sa slikama prima `api/estimate.ts` (Vercel funkcija) i preko servisa [Resend](https://resend.com) ga šalje na `laki@lakirer.me`.
+
+| Promjenljiva u Vercelu | Vrijednost |
+| --- | --- |
+| `RESEND_API_KEY` | API ključ iz Resenda (obavezno) |
+| `ESTIMATE_FROM` | Opciono. Podrazumijevano `Lakirer.me <sajt@lakirer.me>` |
+| `ESTIMATE_TO` | Opciono. Podrazumijevano `laki@lakirer.me` |
+
+U Resendu domen `lakirer.me` mora biti potvrđen (DNS zapisi), inače slanje sa te adrese ne radi.
+Dok ključ nije unesen, forma korisniku nudi slanje na WhatsApp. `npm run dev` ne pokreće funkciju; za to služi `npx vercel dev`.
 
 ## 3D automobil
 

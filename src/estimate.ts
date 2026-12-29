@@ -31,7 +31,8 @@ export const DAMAGES = [
 export type DamageId = (typeof DAMAGES)[number]['id']
 
 export const EXTRAS = {
-  kompletno: { name: 'Kompletno farbanje', price: [1400, 2400] as Range },
+  kompletno: { name: 'Cijelo vozilo, farbanje', price: [1400, 2400] as Range },
+  felne: { name: 'Felne, 4 komada', price: [160, 280] as Range },
   poliranje: { name: 'Poliranje', price: [120, 200] as Range },
   keramika: { name: 'Keramička zaštita', price: [300, 500] as Range },
 }

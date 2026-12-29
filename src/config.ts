@@ -12,11 +12,9 @@ export const BUSINESS = {
   country: 'Crna Gora',
   mapQuery: 'Kakaricka gora, Podgorica, Crna Gora',
   site: 'https://lakirer.me',
-  /**
-   * Opciono: adresa servisa koji prima formu kao multipart POST (npr. Formspree).
-   * Kad je prazno, zahtjev se otvara kao gotova WhatsApp poruka.
-   */
-  formEndpoint: '',
+  email: 'laki@lakirer.me',
+  /** Serverska funkcija iz api/estimate.ts koja zahtjev šalje na email. */
+  formEndpoint: '/api/estimate',
 }
 
 export type FinishId = 'gloss' | 'metallic' | 'matte' | 'pearl'

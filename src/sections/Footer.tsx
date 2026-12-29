@@ -16,7 +16,7 @@ export function Footer() {
         <ul className="grid grid-cols-2 gap-x-10 md:grid-cols-1">
           {LINKS.map(([href, name]) => (
             <li key={href}>
-              <a href={href} className="inline-block py-1.5 text-ash transition-colors hover:text-silver">
+              <a href={href} className="inline-flex min-h-11 items-center text-ash transition-colors hover:text-silver">
                 {name}
               </a>
             </li>
@@ -29,7 +29,7 @@ export function Footer() {
             [viber, 'Viber'],
           ].map(([href, name]) => (
             <li key={name}>
-              <a href={href} className="inline-block py-1.5 whitespace-nowrap text-ash transition-colors hover:text-silver">
+              <a href={href} className="inline-flex min-h-11 items-center whitespace-nowrap text-ash transition-colors hover:text-silver">
                 {name}
               </a>
             </li>

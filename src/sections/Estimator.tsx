@@ -1,8 +1,9 @@
-import { useRef, useState, type KeyboardEvent } from 'react'
-import { DAMAGES, EMPTY, euro, EXTRAS, lines, PARTS, summary, total, type DamageId, type ExtraId, type PartId, type Selection } from '../estimate'
-import { copy, viber, whatsapp } from '../links'
+import { useRef, useState } from 'react'
+import type { Paint } from '../App'
+import { DAMAGES, EMPTY, euro, EXTRAS, lines, PARTS, total, type DamageId, type ExtraId, type PartId, type Selection } from '../estimate'
 import { gsap, useGSAP } from '../ui/motion'
-import { Button, IconClose, IconWhatsApp } from '../ui/primitives'
+import { IconClose } from '../ui/primitives'
+import { RequestForm } from './RequestForm'
 
 const CENTER: [PartId, string][] = [
   ['prednji-branik', 'M150 92Q158 42 230 36Q302 42 310 92Q230 64 150 92Z'],
@@ -18,55 +19,36 @@ const SIDE: [string, string][] = [
   ['krilo-z', 'M62 423L149 423L143 522Q112 542 74 534L62 517A38 38 0 0 0 62 445Z'],
 ]
 
-function Diagram({ selection, onToggle }: { selection: Selection; onToggle: (id: PartId) => void }) {
-  const [hover, setHover] = useState<PartId | null>(null)
-  const full = selection.extras.includes('kompletno')
+/** Crtež je prečica za dodir i miš. Iste dijelove nude i dugmad ispod, za tastaturu i čitače ekrana. */
+function Diagram({ selection, onPart, onExtra }: { selection: Selection; onPart: (id: PartId) => void; onExtra: (id: ExtraId) => void }) {
+  const on = (id: ExtraId) => selection.extras.includes(id)
+  const deco = 'fill-[#0b0c0e] stroke-[#33363d]'
   const panel = (id: PartId, d: string) => (
-    <g
-      key={id}
-      role="checkbox"
-      tabIndex={0}
-      aria-checked={id in selection.parts}
-      aria-label={PARTS[id].name}
-      className="panel"
-      onClick={() => onToggle(id)}
-      onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(id)}
-      onPointerLeave={() => setHover(null)}
-      onKeyDown={(e: KeyboardEvent) => {
-        if (e.key !== ' ' && e.key !== 'Enter') return
-        e.preventDefault()
-        onToggle(id)
-      }}
-    >
+    <g key={id} className="panel" data-on={id in selection.parts || on('kompletno')} data-part={id} onClick={() => onPart(id)}>
+      <title>{PARTS[id].name}</title>
       <path d={d} />
     </g>
   )
-  const deco = 'fill-[#0b0c0e] stroke-[#33363d]'
   const side = (suffix: 'l' | 'd') => (
     <>
-      <circle cx="52" cy="165" r="30" className={deco} />
-      <circle cx="52" cy="165" r="17" className={deco} />
-      <circle cx="52" cy="481" r="30" className={deco} />
-      <circle cx="52" cy="481" r="17" className={deco} />
+      {[165, 481].map((y) => (
+        <g key={y} className="panel" data-on={on('felne')} onClick={() => onExtra('felne')}>
+          <title>Felne</title>
+          <circle cx="50" cy={y} r="31" />
+          <circle cx="50" cy={y} r="17" />
+        </g>
+      ))}
       {SIDE.map(([id, d]) => panel(`${id}${suffix}` as PartId, d))}
     </>
   )
   return (
-    <div className="relative">
-      <svg viewBox="8 22 444 604" className="mx-auto block w-full max-w-[520px]" role="group" aria-label="Dijelovi automobila, pogled odozgo sa razvijenim bokovima">
-        <g>
-          <path className={deco} d="M160 222Q230 202 300 222L284 278Q230 264 176 278Z" />
-          <path className={deco} d="M176 414Q230 422 284 414L296 462Q230 477 164 462Z" />
-          {full && <rect x="8" y="22" width="444" height="604" rx="40" fill="var(--paint)" opacity="0.07" />}
-          {CENTER.map(([id, d]) => panel(id, d))}
-          <g>{side('l')}</g>
-          <g transform="translate(460 0) scale(-1 1)">{side('d')}</g>
-        </g>
-      </svg>
-      <p aria-hidden className="mt-3 min-h-7 text-center text-ash">
-        {hover ? PARTS[hover].name : 'Prednji kraj je gore. Dodirnite oštećene dijelove.'}
-      </p>
-    </div>
+    <svg viewBox="8 26 444 590" className="mx-auto block w-full max-w-[500px]" aria-hidden>
+      <path className={deco} d="M160 222Q230 202 300 222L284 278Q230 264 176 278Z" />
+      <path className={deco} d="M176 414Q230 422 284 414L296 462Q230 477 164 462Z" />
+      {CENTER.map(([id, d]) => panel(id, d))}
+      {side('l')}
+      <g transform="translate(460 0) scale(-1 1)">{side('d')}</g>
+    </svg>
   )
 }
 
@@ -95,12 +77,11 @@ function Amount({ value }: { value: [number, number] }) {
   )
 }
 
-export function Estimator({ selection, onChange }: { selection: Selection; onChange: (s: Selection) => void }) {
+const card = 'shadow-[inset_0_0_0_1px_#33353b] transition-shadow has-checked:bg-steel has-checked:shadow-[inset_0_0_0_2px_var(--paint)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-paint'
+
+export function Estimator({ selection, onChange, company, onCompany, paint }: { selection: Selection; onChange: (s: Selection) => void; company: boolean; onCompany: (v: boolean) => void; paint: Paint }) {
   const [damage, setDamage] = useState<DamageId>('ogrebotina')
-  const [copied, setCopied] = useState(false)
   const list = lines(selection)
-  const sum = total(list)
-  const message = `Zdravo Lazare, tražim procjenu preko sajta:\n${summary(selection)}\n\nMogu poslati fotografije ovdje.`
 
   const toggle = (id: PartId) => {
     const parts = { ...selection.parts }
@@ -111,24 +92,24 @@ export function Estimator({ selection, onChange }: { selection: Selection; onCha
   const extra = (id: ExtraId) => onChange({ ...selection, extras: selection.extras.includes(id) ? selection.extras.filter((x) => x !== id) : [...selection.extras, id] })
 
   return (
-    <section id="procjena" className="carbon border-y border-line py-[clamp(72px,10vw,150px)]">
+    <section id="procjena" className="carbon border-y border-line py-[clamp(64px,10vw,150px)]">
       <div className="wrap">
-        <div className="mb-10 grid gap-5 lg:mb-14 lg:grid-cols-[1fr_minmax(0,26rem)] lg:items-end">
-          <h2 data-title className="display h2 max-w-[15ch]">
-            Označite štetu. Cijenu vidite odmah.
+        <div className="mb-9 grid gap-4 lg:mb-14 lg:grid-cols-[1fr_minmax(0,26rem)] lg:items-end">
+          <h2 data-title className="display h2 max-w-[13ch]">
+            Zatražite brzu procjenu.
           </h2>
           <p data-rise className="text-[#c9cad0]">
-            Izaberite vrstu oštećenja i dodirnite dijelove na crtežu. Raspon pošaljite Lazaru jednim dodirom.
+            Označite šta treba srediti i odmah vidite okvirnu cijenu. Dodajte fotografije, a Lazar Vam se javlja sa ponudom.
           </p>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[1.080fr_1fr] lg:gap-8">
+        <div className="grid items-start gap-5 lg:grid-cols-[1.050fr_1fr] lg:gap-8">
           <div data-rise className="rounded-[26px] bg-coal p-4 shadow-[inset_0_0_0_1px_#2a2b30] sm:p-7">
             <fieldset>
               <legend className="mb-3 text-ash">Vrsta oštećenja</legend>
               <div className="grid gap-2 sm:grid-cols-3">
                 {DAMAGES.map((d) => (
-                  <label key={d.id} className="block rounded-2xl p-4 shadow-[inset_0_0_0_1px_#33353b] transition-shadow has-checked:bg-steel has-checked:shadow-[inset_0_0_0_2px_var(--paint)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-paint">
+                  <label key={d.id} className={`block rounded-2xl px-4 py-3 ${card}`}>
                     <input type="radio" name="ostecenje" id={`ostecenje-${d.id}`} className="sr-only" checked={damage === d.id} onChange={() => setDamage(d.id)} />
                     <span className="block font-semibold">{d.name}</span>
                     <span className="block text-[0.95rem] leading-snug text-ash">{d.hint}</span>
@@ -136,96 +117,86 @@ export function Estimator({ selection, onChange }: { selection: Selection; onCha
                 ))}
               </div>
             </fieldset>
-            <div className="mt-7">
-              <Diagram selection={selection} onToggle={toggle} />
-            </div>
+
+            <fieldset className="mt-7">
+              <legend className="mb-4 text-ash">Oštećeni dijelovi (prednji kraj je gore)</legend>
+              <Diagram selection={selection} onPart={toggle} onExtra={extra} />
+              <div className="mt-5 flex flex-wrap gap-2">
+                {(Object.keys(PARTS) as PartId[]).map((id) => (
+                  <label key={id} className={`flex min-h-11 items-center rounded-full px-4 text-[0.95rem] text-ash has-checked:text-silver ${card}`}>
+                    <input type="checkbox" id={`dio-${id}`} className="sr-only" checked={id in selection.parts} onChange={() => toggle(id)} />
+                    {PARTS[id].name}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset className="mt-8">
+              <legend className="mb-3 text-ash">Dodatne usluge</legend>
+              <div className="grid grid-cols-2 gap-2">
+                {(Object.keys(EXTRAS) as ExtraId[]).map((id) => (
+                  <label key={id} className={`flex min-h-18 items-center gap-3 rounded-2xl px-3 py-3 sm:px-4 ${card}`}>
+                    <input type="checkbox" id={`usluga-${id}`} className="size-5 shrink-0 accent-paint" checked={selection.extras.includes(id)} onChange={() => extra(id)} />
+                    <span>
+                      <span className="block leading-tight font-semibold">{EXTRAS[id].name}</span>
+                      <span className="text-[0.95rem] whitespace-nowrap text-ash tabular-nums">{euro(EXTRAS[id].price)}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
           </div>
 
-          <div data-rise className="flex flex-col rounded-[26px] bg-coal p-4 shadow-[inset_0_0_0_1px_#2a2b30] sm:p-7">
-            <p className="mb-3 text-ash">Cijelo vozilo</p>
-            <div className="grid gap-2">
-              {(Object.keys(EXTRAS) as ExtraId[]).map((id) => (
-                <label key={id} className="flex min-h-14 items-center gap-3.5 rounded-2xl px-4 shadow-[inset_0_0_0_1px_#33353b] transition-shadow has-checked:bg-steel has-checked:shadow-[inset_0_0_0_2px_var(--paint)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-paint">
-                  <input type="checkbox" id={`usluga-${id}`} className="size-5 accent-paint" checked={selection.extras.includes(id)} onChange={() => extra(id)} />
-                  <span className="font-semibold">{EXTRAS[id].name}</span>
-                  <span className="ml-auto whitespace-nowrap text-ash tabular-nums">{euro(EXTRAS[id].price)}</span>
-                </label>
-              ))}
-            </div>
-
-            <div className="mt-7 flex items-baseline justify-between gap-4">
-              <p className="text-ash">Vaš izbor</p>
+          <div data-rise className="rounded-[26px] bg-coal p-4 shadow-[inset_0_0_0_1px_#2a2b30] sm:p-7">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-ash">Okvirna cijena</p>
+                <p className="display text-[clamp(2.200rem,4.200vw,3.500rem)] tabular-nums">{list.length ? <Amount value={total(list)} /> : '0 €'}</p>
+              </div>
               {list.length > 0 && (
-                <button type="button" onClick={() => onChange(EMPTY)} className="min-h-11 text-[0.95rem] text-ash underline underline-offset-4 hover:text-silver">
+                <button type="button" onClick={() => onChange(EMPTY)} className="-mt-2 min-h-11 shrink-0 text-[0.95rem] text-ash underline underline-offset-4 hover:text-silver">
                   Poništi sve
                 </button>
               )}
             </div>
-            {list.length === 0 ? (
-              <p className="border-t border-line py-6 text-[#c9cad0]">Još ništa nije označeno. Dodirnite dio na crtežu ili izaberite uslugu za cijelo vozilo.</p>
-            ) : (
-              <ul className="border-t border-line">
+            <p className="mt-2 text-[0.95rem] leading-snug text-ash">Iznos je indikativan. Konačnu cijenu dobijate nakon pregleda uživo ili na osnovu fotografija. Novi dijelovi nijesu uračunati.</p>
+
+            {list.length > 0 && (
+              <ul className="mt-5 border-t border-line">
                 {list.map((l) => {
                   const isPart = l.id in PARTS
                   return (
-                    <li key={l.id} className="grid grid-cols-[1fr_auto_auto] items-center gap-x-3 border-b border-line py-2">
-                      <span className="min-w-0 font-semibold">{l.name}</span>
+                    <li key={l.id} className="grid grid-cols-[1fr_auto_auto] items-center gap-x-2 border-b border-line py-1.5">
+                      <span className="min-w-0">
+                        <span className="block leading-tight font-semibold">{l.name}</span>
+                        {isPart && (
+                          <select
+                            id={`tip-${l.id}`}
+                            aria-label={`Oštećenje: ${l.name}`}
+                            value={selection.parts[l.id as PartId]}
+                            onChange={(e) => onChange({ ...selection, parts: { ...selection.parts, [l.id]: e.target.value as DamageId } })}
+                            className="-ml-1 h-11 max-w-full rounded-lg bg-transparent text-base text-ash hover:text-silver"
+                          >
+                            {DAMAGES.map((d) => (
+                              <option key={d.id} value={d.id} className="bg-steel text-silver">
+                                {d.name}
+                              </option>
+                            ))}
+                          </select>
+                        )}
+                      </span>
                       <span className="whitespace-nowrap tabular-nums">{euro(l.price)}</span>
                       <button type="button" aria-label={`Ukloni: ${l.name}`} onClick={() => (isPart ? toggle(l.id as PartId) : extra(l.id as ExtraId))} className="-mr-2 grid size-11 place-items-center rounded-full text-ash hover:text-silver">
                         <IconClose />
                       </button>
-                      {isPart && (
-                        <select
-                          id={`tip-${l.id}`}
-                          aria-label={`Oštećenje: ${l.name}`}
-                          value={selection.parts[l.id as PartId]}
-                          onChange={(e) => onChange({ ...selection, parts: { ...selection.parts, [l.id]: e.target.value as DamageId } })}
-                          className="col-span-3 -mt-1 h-11 w-fit rounded-lg bg-transparent pr-2 text-base text-ash hover:text-silver"
-                        >
-                          {DAMAGES.map((d) => (
-                            <option key={d.id} value={d.id} className="bg-steel text-silver">
-                              {d.name}
-                            </option>
-                          ))}
-                        </select>
-                      )}
                     </li>
                   )
                 })}
               </ul>
             )}
 
-            <div className="mt-auto pt-7">
-              <p className="text-ash">Okvirna cijena</p>
-              <p className="display text-[clamp(2.2rem,4.4vw,3.6rem)] tabular-nums">{list.length ? <Amount value={sum} /> : '0 €'}</p>
-              <p className="mt-2 mb-5 text-[0.95rem] leading-snug text-ash">Raspon je okviran. Konačnu cijenu dobijate nakon pregleda, prije početka rada. Novi dijelovi nijesu uračunati.</p>
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                <Button look="paint" className="sm:col-span-2" disabled={!list.length} onClick={() => open(whatsapp(message), '_blank', 'noopener')}>
-                  <IconWhatsApp /> Pošalji na WhatsApp
-                </Button>
-                <Button
-                  look="ghost"
-                  disabled={!list.length}
-                  onClick={async () => {
-                    setCopied(await copy(message))
-                    location.href = viber
-                  }}
-                >
-                  Otvori Viber
-                </Button>
-                {list.length ? (
-                  <Button look="ghost" href="#kontakt">
-                    Dodaj u zahtjev
-                  </Button>
-                ) : (
-                  <Button look="ghost" disabled>
-                    Dodaj u zahtjev
-                  </Button>
-                )}
-              </div>
-              <p role="status" className="mt-3 min-h-6 text-[0.95rem] text-[#c9cad0]">
-                {copied && 'Procjena je kopirana. Zalijepite je u Viber razgovor.'}
-              </p>
+            <div id="zahtjev" className="mt-7 scroll-mt-24 border-t border-line pt-6">
+              <RequestForm selection={selection} paint={paint} company={company} onCompany={onCompany} onDone={() => onChange(EMPTY)} />
             </div>
           </div>
         </div>

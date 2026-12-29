@@ -38,6 +38,8 @@ export class CarStudio {
   private dirty = 4
   private mirror?: THREE.Object3D
   private quality = 2
+  /** Telefoni i tableti: manja rezolucija, 30 fps kad se auto sam okreće. */
+  private readonly light = matchMedia('(pointer: coarse)').matches || innerWidth < 900
   private slow = 0
   private cleanup: (() => void)[] = []
 
@@ -69,6 +71,8 @@ export class CarStudio {
     mirror.scale.y = -1
     this.scene.add(mirror)
     this.mirror = mirror
+    const memory = (navigator as { deviceMemory?: number }).deviceMemory ?? 8
+    if (!this.options.still && this.light && (memory <= 3 || navigator.hardwareConcurrency <= 4)) mirror.visible = false
 
     this.floor = new THREE.Mesh(
       new THREE.CircleGeometry(9, 64).rotateX(-Math.PI / 2),
@@ -168,7 +172,7 @@ export class CarStudio {
     const preset = EXPOSURE[id]
     const swap = () => {
       let tex = this.env.get(id)
-      if (!tex) this.env.set(id, (tex = buildEnvironment(this.pmrem, id)))
+      if (!tex) this.env.set(id, (tex = buildEnvironment(this.pmrem, id, this.light ? 256 : 512)))
       this.scene.environment = tex
     }
     const { uLights } = this.parts.uniforms
@@ -255,8 +259,14 @@ export class CarStudio {
   private tick = (now: number) => {
     this.frame = 0
     if (!this.visible || document.hidden) return
+    // Dok se auto samo lagano okreće, na telefonu je dovoljno oko 30 kadrova u sekundi
+    const resting = this.light && this.idle && !this.dragging && this.dirty > 0 && this.dirty <= 2
+    if (resting && now - this.last < 28) {
+      this.frame = requestAnimationFrame(this.tick)
+      return
+    }
     const dt = Math.min(0.05, (now - this.last) / 1000)
-    this.adapt(now - this.last)
+    this.adapt(now - this.last, resting ? 56 : 38)
     this.last = now
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
     if (this.idle && !this.dragging && !calm) {
@@ -277,8 +287,8 @@ export class CarStudio {
   }
 
   /** Na slabijim uređajima prvo smanjuje rezoluciju, pa gasi odraz u podu. */
-  private adapt(ms: number) {
-    this.slow = ms > 38 ? this.slow + 1 : Math.max(0, this.slow - 0.5)
+  private adapt(ms: number, limit: number) {
+    this.slow = ms > limit ? this.slow + 1 : Math.max(0, this.slow - 0.5)
     if (this.slow < 14 || this.quality === 0) return
     this.slow = 0
     this.quality--
@@ -300,7 +310,7 @@ export class CarStudio {
     const h = box.clientHeight
     if (!w || !h) return
     const aspect = w / h
-    this.renderer.setPixelRatio(this.options.still ? 2 : Math.min(devicePixelRatio, w < 700 ? 1.75 : 2, this.quality < 2 ? 1 : 2))
+    this.renderer.setPixelRatio(this.options.still ? 2 : Math.min(devicePixelRatio, this.quality < 2 ? 1 : this.light ? 1.5 : 2))
     this.renderer.setSize(w, h, false)
     this.camera.aspect = aspect
     // Auto uvijek staje po širini, i kad je bočno okrenut
