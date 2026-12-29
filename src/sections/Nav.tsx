@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { BUSINESS } from '../config'
-import { tel } from '../links'
+import { BUSINESS, STUDIO } from '../config'
+import { tel, whatsapp } from '../links'
 import { Logo } from '../ui/Logo'
-import { IconClose, IconPhone } from '../ui/primitives'
+import { IconClose, IconInstagram, IconPhone, IconWhatsApp } from '../ui/primitives'
 
 export const LINKS = [
   ['#studio', 'Studio'],
@@ -71,16 +71,34 @@ export function Nav() {
         </div>
       </div>
       {open && (
-        <nav id="meni" aria-label="Mobilni meni" className="h-[calc(100dvh-72px)] overflow-y-auto bg-ink xl:hidden">
-          <ul className="wrap grid pt-6">
+        <nav id="meni" aria-label="Mobilni meni" className="flex h-[calc(100dvh-72px)] flex-col overflow-y-auto bg-ink xl:hidden">
+          <ul className="wrap grid pt-2">
             {LINKS.map(([href, name]) => (
               <li key={href} className="border-b border-line">
-                <a href={href} onClick={() => setOpen(false)} className="display block py-4 text-[1.7rem]">
+                <a href={href} onClick={() => setOpen(false)} className="display block py-3.5 text-[1.500rem]">
                   {name}
                 </a>
               </li>
             ))}
           </ul>
+          <ul className="wrap grid gap-1 py-5 text-lg">
+            {[
+              { href: tel, name: BUSINESS.phoneDisplay, icon: <IconPhone /> },
+              { href: whatsapp(), name: 'WhatsApp', icon: <IconWhatsApp />, external: true },
+              { href: BUSINESS.instagram, name: BUSINESS.instagramDisplay, icon: <IconInstagram />, external: true },
+            ].map((l) => (
+              <li key={l.name}>
+                <a href={l.href} {...(l.external && { target: '_blank', rel: 'noopener noreferrer' })} className="inline-flex min-h-11 items-center gap-3">
+                  {l.icon} {l.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="wrap mt-auto pb-[max(12px,env(safe-area-inset-bottom))]">
+            <a href={STUDIO.url} target="_blank" rel="noopener" className="flex min-h-11 items-center border-t border-line pt-2 text-[0.95rem] text-ash">
+              Izrada sajta: {STUDIO.name} ↗
+            </a>
+          </div>
         </nav>
       )}
     </header>

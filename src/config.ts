@@ -4,18 +4,23 @@
 export const BUSINESS = {
   name: 'Lakirer.me',
   owner: 'Lazar Mujović',
-  /** Privremeni broj. Upisati pravi u međunarodnom formatu, bez razmaka. */
-  phone: '+38267000000',
-  phoneDisplay: '+382 67 000 000',
+  /** Međunarodni format, bez razmaka. */
+  phone: '+38269976613',
+  phoneDisplay: '+382 69 976 613',
   street: 'Kakaricka gora bb',
   city: 'Podgorica',
   country: 'Crna Gora',
   mapQuery: 'Kakaricka gora, Podgorica, Crna Gora',
   site: 'https://lakirer.me',
   email: 'laki@lakirer.me',
+  instagram: 'https://www.instagram.com/laki_rer',
+  instagramDisplay: '@laki_rer',
   /** Serverska funkcija iz api/estimate.ts koja zahtjev šalje na email. */
   formEndpoint: '/api/estimate',
 }
+
+/** Agencija koja je izradila sajt. */
+export const STUDIO = { name: 'Nanostar.me', url: 'https://nanostar.me' }
 
 export type FinishId = 'gloss' | 'metallic' | 'matte' | 'pearl'
 export type LightId = 'day' | 'studio' | 'night'
