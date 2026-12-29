@@ -36,6 +36,9 @@ export class CarStudio {
   private frame = 0
   private last = 0
   private dirty = 4
+  private mirror?: THREE.Object3D
+  private quality = 2
+  private slow = 0
   private cleanup: (() => void)[] = []
 
   private constructor(private readonly canvas: HTMLCanvasElement, private readonly options: StudioOptions) {
@@ -65,6 +68,7 @@ export class CarStudio {
     const mirror = car.clone(true)
     mirror.scale.y = -1
     this.scene.add(mirror)
+    this.mirror = mirror
 
     this.floor = new THREE.Mesh(
       new THREE.CircleGeometry(9, 64).rotateX(-Math.PI / 2),
@@ -246,6 +250,7 @@ export class CarStudio {
     this.frame = 0
     if (!this.visible || document.hidden) return
     const dt = Math.min(0.05, (now - this.last) / 1000)
+    this.adapt(now - this.last)
     this.last = now
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
     if (this.idle && !this.dragging && !calm) {
@@ -265,6 +270,16 @@ export class CarStudio {
     }
   }
 
+  /** Na slabijim uređajima prvo smanjuje rezoluciju, pa gasi odraz u podu. */
+  private adapt(ms: number) {
+    this.slow = ms > 38 ? this.slow + 1 : Math.max(0, this.slow - 0.5)
+    if (this.slow < 14 || this.quality === 0) return
+    this.slow = 0
+    this.quality--
+    if (this.quality === 0) this.mirror!.visible = false
+    this.resize()
+  }
+
   private placeCamera() {
     const { azimuth, polar, distance, x, y, lift } = this.view
     const s = Math.sin(polar)
@@ -279,7 +294,7 @@ export class CarStudio {
     const h = box.clientHeight
     if (!w || !h) return
     const aspect = w / h
-    this.renderer.setPixelRatio(this.options.still ? 2 : Math.min(devicePixelRatio, w < 700 ? 1.75 : 2))
+    this.renderer.setPixelRatio(this.options.still ? 2 : Math.min(devicePixelRatio, w < 700 ? 1.75 : 2, this.quality < 2 ? 1 : 2))
     this.renderer.setSize(w, h, false)
     this.camera.aspect = aspect
     // Auto uvijek staje po širini, i kad je bočno okrenut
