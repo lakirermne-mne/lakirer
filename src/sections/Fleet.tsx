@@ -15,7 +15,7 @@ export function Fleet({ onRequest }: { onRequest: () => void }) {
             Vozilo koje stoji ne zarađuje.
           </h2>
           <div data-rise>
-            <p className="text-[1.120rem] leading-relaxed text-[#34363c]">Lazar Mujović godinama održava i lakira vozila za velike sisteme, rent-a-car kuće i auto-salone. Rok se dogovara unaprijed, kvalitet je garantovan, a posao se fakturiše.</p>
+            <p className="text-[1.120rem] leading-relaxed text-[#34363c]">Održavamo i lakiramo vozila za firme, rent-a-car kuće i auto-salone. Rok se dogovara unaprijed, kvalitet je garantovan, a posao se fakturiše.</p>
             <Button href="#zahtjev" onClick={onRequest} look="dark" className="mt-6">
               Zatražite ponudu za flotu <IconArrow />
             </Button>
