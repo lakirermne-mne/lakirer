@@ -10,7 +10,6 @@ import { Footer } from './sections/Footer'
 import { Hero } from './sections/Hero'
 import { Master } from './sections/Master'
 import { Nav } from './sections/Nav'
-import { Partners } from './sections/Partners'
 import { Process } from './sections/Process'
 import { Services } from './sections/Services'
 import { Technology } from './sections/Technology'
@@ -52,7 +51,6 @@ export function App() {
         <Master />
         <Fleet onRequest={() => setCompany(true)} />
         <Contact />
-        <Partners />
       </main>
       <Footer />
       <FloatingContact />

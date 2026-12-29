@@ -2,19 +2,25 @@ import { useEffect, useState } from 'react'
 import { tel, whatsapp } from '../links'
 import { IconPhone, IconWhatsApp } from './primitives'
 
-/** Plutajući kontakt. Pojavi se tek kad se prođe studio, da ne prekriva komande. */
+/** Plutajući kontakt. Pojavi se poslije studija, a skloni se kad se vidi footer, gdje su isti kontakti. */
 export function FloatingContact() {
   const [past, setPast] = useState(false)
+  const [footer, setFooter] = useState(false)
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setPast(!e.isIntersecting), { rootMargin: '0px 0px -55% 0px' })
+    const end = new IntersectionObserver(([e]) => setFooter(e.isIntersecting), { rootMargin: '0px 0px -80px 0px' })
     io.observe(document.getElementById('studio')!)
-    return () => io.disconnect()
+    end.observe(document.querySelector('footer')!)
+    return () => {
+      io.disconnect()
+      end.disconnect()
+    }
   }, [])
   return (
     <div
-      className={`fixed right-[max(16px,env(safe-area-inset-right))] bottom-[max(16px,env(safe-area-inset-bottom))] z-30 flex flex-col gap-2.5 transition-[opacity,translate,visibility] duration-500 ${past ? '' : 'invisible translate-y-6 opacity-0'}`}
+      className={`fixed right-[max(16px,env(safe-area-inset-right))] bottom-[max(16px,env(safe-area-inset-bottom))] z-30 flex flex-col gap-2.5 transition-[opacity,translate,visibility] duration-500 ${past && !footer ? '' : 'invisible translate-y-6 opacity-0'}`}
     >
-      <a href={whatsapp('Zdravo Lazare, javljam se preko sajta Lakirer.me.')} target="_blank" rel="noopener" aria-label="Pišite na WhatsApp" className="grid size-12 lg:size-14 place-items-center rounded-full bg-[#25d366] text-[#06210f] shadow-[0_10px_30px_rgb(0_0_0/0.5)] transition-transform duration-300 hover:scale-108 [&_svg]:size-6">
+      <a href={whatsapp()} target="_blank" rel="noopener noreferrer" aria-label="Pišite na WhatsApp" className="grid size-12 lg:size-14 place-items-center rounded-full bg-[#25d366] text-[#06210f] shadow-[0_10px_30px_rgb(0_0_0/0.5)] transition-transform duration-300 hover:scale-108 [&_svg]:size-6">
         <IconWhatsApp />
       </a>
       <a href={tel} aria-label="Pozovite radionicu" className="grid size-12 lg:size-14 place-items-center rounded-full bg-silver text-ink shadow-[0_10px_30px_rgb(0_0_0/0.5)] transition-transform duration-300 hover:scale-108 [&_svg]:size-6">

@@ -22,7 +22,7 @@ npm run preview  # pregled gotovog sajta
 | Telefon, Instagram, adresa, boje u studiju | `src/config.ts` |
 | Cijene i dijelovi u kalkulatoru | `src/estimate.ts` |
 | Telefon i adresa za Google (strukturirani podaci) | `index.html` |
-| Partneri | `src/sections/Partners.tsx` |
+| Partneri (kolona u footeru) | `src/sections/Partners.tsx` |
 | Logo | `src/ui/Logo.tsx`, `public/logo.svg`, `public/favicon.svg` |
 | Slike "prije i poslije" | `public/stills/` |
 
