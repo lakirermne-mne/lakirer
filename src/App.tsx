@@ -11,6 +11,7 @@ import { Hero } from './sections/Hero'
 import { Master } from './sections/Master'
 import { Nav } from './sections/Nav'
 import { Process } from './sections/Process'
+import { StudioBanner } from './ui/StudioBanner'
 import { Services } from './sections/Services'
 import { Technology } from './sections/Technology'
 import { FloatingContact } from './ui/FloatingContact'
@@ -46,12 +47,13 @@ export function App() {
         <Hero paint={paint} onChange={(p) => setPaint((old) => ({ ...old, ...p }))} />
         <BeforeAfter />
         <Estimator selection={selection} onChange={setSelection} company={company} onCompany={setCompany} paint={paint} />
-        <Services paint={paint} />
+        <Services paint={paint} onInterior={() => setSelection((s) => (s.extras.includes('enterijer') ? s : { ...s, extras: [...s.extras, 'enterijer'] }))} />
         <Technology paint={paint} />
         <Process />
         <Master />
         <Fleet onRequest={() => setCompany(true)} />
         <Contact />
+        <StudioBanner />
       </main>
       <Footer />
       <FloatingContact />

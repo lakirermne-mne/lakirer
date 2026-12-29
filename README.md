@@ -40,8 +40,10 @@ Zahtjev sa slikama prima `api/estimate.ts` (Vercel funkcija) i preko servisa [Re
 U Resendu domen `lakirer.me` mora biti potvrđen (DNS zapisi), inače slanje sa te adrese ne radi.
 Dok ključ nije unesen, forma korisniku nudi slanje na WhatsApp. `npm run dev` ne pokreće funkciju; za to služi `npx vercel dev`.
 
-## 3D automobil
+## 3D automobil i slike
 
 Model je originalan i nastaje iz koda, bez tuđih licenci. `scripts/car-field.mjs` opisuje oblik,
 `npm run car` od njega pravi `public/car/body.bin`. Slike na sajtu snimljene su iz istog modela
 komandom `npm run stills` (traži pokrenut `npm run dev` i Playwright).
+
+Slike sjedišta za dubinsko čišćenje pravi `python3 scripts/render-seat.py` (numpy i Pillow).

@@ -2,7 +2,7 @@ import { Button, IconArrow } from '../ui/primitives'
 
 const TERMS = [
   { title: 'Rent-a-car kuće', text: 'Ogrebotine, branici i felne između dva najma. Vozila se primaju prema Vašem rasporedu.' },
-  { title: 'Auto-saloni', text: 'Priprema vozila za prodaju: korekcija laka, lakiranje panela i sitna limarija.' },
+  { title: 'Auto-saloni', text: 'Priprema vozila za prodaju: korekcija laka, lakiranje panela, sitna limarija i dubinsko čišćenje.' },
   { title: 'Kompanije i službena vozila', text: 'Jedan kontakt za cijeli vozni park, dogovoreni rokovi i faktura za pravna lica.' },
 ]
 

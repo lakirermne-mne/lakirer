@@ -4,7 +4,7 @@ import { AppIcon, Button, IconInstagram, IconPhone, IconPin } from '../ui/primit
 
 export function Contact() {
   return (
-    <section id="kontakt" className="pt-[clamp(64px,10vw,150px)] pb-[clamp(48px,6vw,88px)]">
+    <section id="kontakt" className="pt-[clamp(64px,10vw,150px)] pb-[clamp(32px,4vw,56px)]">
       <div className="wrap grid gap-8 lg:grid-cols-[1fr_1.500fr] lg:gap-14">
         <div className="flex flex-col">
           <h2 data-title className="display h2 max-w-[12ch]">
