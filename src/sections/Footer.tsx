@@ -4,7 +4,6 @@ import { directions, tel, viber, whatsapp } from '../links'
 import { AppIcon, IconArrow, IconInstagram, IconMail, IconPhone, IconPin } from '../ui/primitives'
 import { StudioBadge } from '../ui/StudioBadge'
 import { Logo } from '../ui/Logo'
-import { Partners } from './Partners'
 
 const SECTIONS = [
   ['#usluge', 'Usluge'],
@@ -29,7 +28,7 @@ const Column = ({ title, children }: { title: string; children: ReactNode }) => 
 export function Footer() {
   return (
     <footer className="carbon border-t border-line">
-      <div className="wrap grid gap-8 py-10 md:grid-cols-2 lg:grid-cols-[repeat(4,auto)] lg:gap-x-6 lg:justify-between lg:py-12">
+      <div className="wrap grid gap-8 py-10 md:grid-cols-[repeat(3,auto)] md:justify-between lg:py-12">
         <div>
           <Logo className="h-[42px]" />
           <p className="mt-3 max-w-[32ch] text-ash">{BUSINESS.owner}, preko 10 godina iskustva. Limarija i lakiranje po OEM standardu.</p>
@@ -43,7 +42,7 @@ export function Footer() {
           </div>
         </div>
         <Column title="Brzi linkovi">
-          <ul className="grid grid-cols-2 gap-x-8 lg:grid-cols-1">
+          <ul className="grid grid-cols-2 gap-x-8 md:grid-cols-1 lg:grid-cols-2 lg:gap-x-12">
             {SECTIONS.map(([href, name]) => (
               <li key={href}>
                 <a href={href} className={link}>
@@ -72,11 +71,6 @@ export function Footer() {
             <a href={directions} {...out} className={link}>
               <IconPin /> {BUSINESS.city}, {BUSINESS.country}
             </a>
-          </div>
-        </Column>
-        <Column title="Partneri i flote">
-          <div className="pt-1.5">
-            <Partners />
           </div>
         </Column>
       </div>
