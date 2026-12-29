@@ -48,7 +48,7 @@ export function Nav() {
         </a>
         <nav aria-label="Glavna navigacija" className="hidden gap-6 text-[0.98rem] whitespace-nowrap xl:flex">
           {LINKS.slice(1).map(([href, name]) => (
-            <a key={href} href={href} className="py-2 text-ash transition-colors hover:text-silver">
+            <a key={href} href={href} className="flex min-h-11 items-center text-ash transition-colors hover:text-silver">
               {name}
             </a>
           ))}
