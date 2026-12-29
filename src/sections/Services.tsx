@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react'
 import type { Paint } from '../App'
 import { recipe } from '../color'
+import { EXTRAS, priceLabel } from '../estimate'
 import { gsap, MOTION, useGSAP } from '../ui/motion'
 import { Button, IconArrow, Spot } from '../ui/primitives'
 
@@ -201,7 +202,8 @@ export function Services({ paint, onInterior }: { paint: Paint; onInterior: () =
           <Spot className="lg:col-span-6">
             <div className="grid h-full lg:grid-cols-[1fr_1.250fr]">
               <SeatCleaning />
-              <div className="p-6 sm:p-8 lg:p-12">
+              <div className="relative p-6 sm:p-8 lg:p-12">
+                <p className="display absolute top-6 right-6 text-[clamp(1.45rem,2.3vw,2rem)] leading-[1.080] whitespace-nowrap sm:top-8 sm:right-8 lg:top-12 lg:right-12">{priceLabel(EXTRAS.enterijer.price)}</p>
                 <Copy title="Dubinsko čišćenje vozila">Pored limarije i lakiranja, radimo i kompletno osvježenje enterijera, savremenim mašinama za ekstrakciju, paru i ozon.</Copy>
                 <dl className="mt-7 grid gap-x-8 gap-y-5 border-t border-line pt-6 sm:grid-cols-2">
                   {INTERIOR.map(([title, text]) => (

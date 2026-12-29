@@ -35,8 +35,8 @@ export const EXTRAS: Record<'kompletno' | 'felne' | 'poliranje' | 'keramika' | '
   felne: { name: 'Felne, 4 komada', price: [160, 280] },
   poliranje: { name: 'Poliranje', price: [120, 200] },
   keramika: { name: 'Keramička zaštita', price: [300, 500] },
-  /** Bez iznosa (null) piše „po dogovoru“. Za okvirnu cijenu upisati npr. [60, 120]. */
-  enterijer: { name: 'Dubinsko čišćenje', price: null, hint: 'Sjedišta, tepisi, nebo i koža. Ekstrakcija, para i ozon.' },
+  /** Bez iznosa (null) piše „po dogovoru“. Isti iznos dva puta je fiksna cijena. */
+  enterijer: { name: 'Dubinsko čišćenje', price: [60, 60], hint: 'Sjedišta, tepisi, nebo i koža. Ekstrakcija, para i ozon.' },
 }
 export type ExtraId = keyof typeof EXTRAS
 
