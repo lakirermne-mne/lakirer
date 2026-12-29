@@ -24,6 +24,9 @@ const SHOTS = [
   ...pair('vrata', { color: '#7c8084', finish: 'gloss', light: 'studio' }, 1, [1.3, 1.15, 4.1], [0.02, 0.62, 0.9], 21),
   ...pair('branik', { color: '#c40a10', finish: 'gloss', light: 'studio' }, 2, [4.9, 1.2, 3], [1.75, 0.52, 0.6], 20),
   ...pair('grad', { color: '#0d1f4a', finish: 'metallic', light: 'day' }, 3, [4.4, 2.1, 1.3], [1.35, 0.7, 0.1], 23),
+  ...[['siva', '#a9adb1', 'metallic'], ['bijela', '#e6e7e8', 'gloss'], ['crna', '#17181b', 'gloss']].map(([n, color, finish]) => ({
+    name: `flota-${n}`, options: { color, finish, light: 'day' }, damage: 0, bare: true, alpha: true, position: [3.4, 1.25, 9], target: [0, 0.76, 0], fov: 13.4, size: [700, 300],
+  })),
   { name: 'auto', options: { color: '#c40a10', finish: 'gloss', light: 'studio' }, damage: 0, position: [6, 1.5, 5.4], target: [0, 0.5, 0], fov: 21, size: [800, 420], alpha: true },
   { name: 'komora', options: { color: '#7c8084', finish: 'metallic', light: 'studio' }, damage: 0, position: [-1.2, 1.5, 6.4], target: [-0.35, 0.72, 0], fov: 22, size: [800, 500] },
   { name: 'linija', options: { color: '#131416', finish: 'gloss', light: 'studio' }, damage: 0, position: [-6.2, 1.25, 3.6], target: [-0.5, 0.62, 0.1], fov: 17, size: [800, 700] },
@@ -42,6 +45,7 @@ await Promise.all(
       const data = await page.evaluate(async (shot) => {
         await window.make(shot.options)
         window.studio.setDamage(shot.damage)
+        if (shot.bare) window.studio.bare()
         if (shot.sweep) window.studio.freezeSweep(shot.sweep.from, shot.sweep.at)
         window.studio.renderStill(shot.position, shot.target, shot.fov)
         const src = document.querySelector('canvas')

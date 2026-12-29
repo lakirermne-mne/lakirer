@@ -4,6 +4,7 @@ import { gsap, MOTION, useGSAP } from './motion'
 const LOOK = {
   solid: 'bg-silver text-ink hover:bg-white',
   paint: 'bg-paint text-ink hover:brightness-110',
+  dark: 'bg-ink text-silver hover:bg-[#25272c]',
   ghost: 'text-silver shadow-[inset_0_0_0_1px_#44464d] hover:shadow-[inset_0_0_0_1px_#a2a4ab]',
 }
 type Common = { look?: keyof typeof LOOK; children: ReactNode; className?: string }

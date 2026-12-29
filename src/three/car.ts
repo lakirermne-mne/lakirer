@@ -75,7 +75,7 @@ export async function createCar(url: string) {
   const spins: THREE.Group[] = []
   for (const [x, w] of [[1.36, 0.25], [-1.3, 0.29]]) {
     // Unutrašnjost blatobrana
-    const liner = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1.76, 48, 1, true).rotateX(Math.PI / 2), well)
+    const liner = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1.76, 48).rotateX(Math.PI / 2), well)
     liner.position.set(x, 0.345, 0)
     car.add(liner)
     for (const s of [1, -1]) {

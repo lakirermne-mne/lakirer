@@ -5,12 +5,15 @@ import { EMPTY, type Selection } from './estimate'
 import { BeforeAfter } from './sections/BeforeAfter'
 import { Contact } from './sections/Contact'
 import { Estimator } from './sections/Estimator'
+import { Fleet } from './sections/Fleet'
 import { Footer } from './sections/Footer'
 import { Hero } from './sections/Hero'
 import { Master } from './sections/Master'
 import { Nav } from './sections/Nav'
+import { Partners } from './sections/Partners'
 import { Process } from './sections/Process'
 import { Services } from './sections/Services'
+import { Technology } from './sections/Technology'
 import { FloatingContact } from './ui/FloatingContact'
 import { useReveal } from './ui/motion'
 
@@ -25,6 +28,7 @@ export function App() {
   const main = useRef<HTMLElement>(null)
   const [paint, setPaint] = useState<Paint>({ ...COLORS[1], finish: 'gloss', light: 'studio' })
   const [selection, setSelection] = useState<Selection>(EMPTY)
+  const [company, setCompany] = useState(false)
   useReveal(main)
 
   // Akcenat cijelog sajta prati boju koju je posjetilac izabrao
@@ -43,9 +47,12 @@ export function App() {
         <BeforeAfter />
         <Estimator selection={selection} onChange={setSelection} />
         <Services paint={paint} />
+        <Technology paint={paint} />
         <Process />
         <Master />
-        <Contact selection={selection} paint={paint} onClear={() => setSelection(EMPTY)} />
+        <Fleet onRequest={() => setCompany(true)} />
+        <Contact company={company} onCompany={setCompany} selection={selection} paint={paint} onClear={() => setSelection(EMPTY)} />
+        <Partners />
       </main>
       <Footer />
       <FloatingContact />

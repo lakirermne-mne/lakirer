@@ -3,12 +3,12 @@ import type { Paint } from '../App'
 import { BUSINESS, FINISHES } from '../config'
 import { summary, type Selection } from '../estimate'
 import { directions, mapEmbed, tel, whatsapp } from '../links'
-import { Button, IconArrow, IconCamera, IconClose, IconPhone, IconPin, IconWhatsApp } from '../ui/primitives'
+import { Button, Segmented, IconArrow, IconCamera, IconClose, IconPhone, IconPin, IconWhatsApp } from '../ui/primitives'
 
 const MAX_FILES = 6
 const MAX_MB = 12
 type Photo = { file: File; url: string }
-type Errors = Partial<Record<'ime' | 'telefon' | 'vozilo' | 'slike', string>>
+type Errors = Partial<Record<'ime' | 'telefon' | 'firma' | 'vozilo' | 'slike', string>>
 
 const today = () => {
   const d = new Date()
@@ -33,7 +33,7 @@ function Field({ id, label, error, children }: { id: string; label: string; erro
   )
 }
 
-export function Contact({ selection, paint, onClear }: { selection: Selection; paint: Paint; onClear: () => void }) {
+export function Contact({ company, onCompany, selection, paint, onClear }: { company: boolean; onCompany: (v: boolean) => void; selection: Selection; paint: Paint; onClear: () => void }) {
   const form = useRef<HTMLFormElement>(null)
   const [photos, setPhotos] = useState<Photo[]>([])
   const [errors, setErrors] = useState<Errors>({})
@@ -67,9 +67,10 @@ export function Contact({ selection, paint, onClear }: { selection: Selection; p
     const data = new FormData(e.currentTarget)
     const get = (k: string) => String(data.get(k) ?? '').trim()
     const next: Errors = {}
-    if (!get('ime')) next.ime = 'Upišite ime da znamo kome se javljamo.'
+    if (!get('ime')) next.ime = 'Upišite ime i prezime.'
     if (get('telefon').replace(/\D/g, '').length < 8) next.telefon = 'Upišite cijeli broj telefona, npr. 067 123 456.'
-    if (!get('vozilo')) next.vozilo = 'Upišite marku i model vozila.'
+    if (company && !get('firma')) next.firma = 'Upišite naziv firme.'
+    if (!get('vozilo')) next.vozilo = company ? 'Upišite koja vozila su u pitanju.' : 'Upišite marku i model vozila.'
     setErrors(next)
     const first = Object.keys(next)[0]
     if (first) {
@@ -79,11 +80,13 @@ export function Contact({ selection, paint, onClear }: { selection: Selection; p
 
     const finish = FINISHES.find((f) => f.id === paint.finish)!.name.toLowerCase()
     const text = [
-      'Zdravo Lazare, tražim termin preko sajta.',
+      company ? 'Zdravo Lazare, tražim ponudu za vozni park preko sajta.' : 'Zdravo Lazare, tražim termin preko sajta.',
       '',
       `Ime: ${get('ime')}`,
       `Telefon: ${get('telefon')}`,
-      `Vozilo: ${get('vozilo')}`,
+      company && `Firma: ${get('firma')}`,
+      company && get('broj-vozila') !== '' && `Broj vozila: ${get('broj-vozila')}`,
+      `${company ? 'Vozila' : 'Vozilo'}: ${get('vozilo')}`,
       get('datum') !== '' && `Željeni datum: ${showDate(get('datum'))}`,
       withPaint && `Željena boja: ${paint.name} (${paint.hex.toUpperCase()}), ${finish}`,
       get('opis') !== '' && `Opis: ${get('opis')}`,
@@ -130,8 +133,8 @@ export function Contact({ selection, paint, onClear }: { selection: Selection; p
   return (
     <section id="kontakt" className="py-[clamp(72px,10vw,150px)]">
       <div className="wrap">
-        <h2 data-title className="display h2 mb-10 max-w-[15ch] lg:mb-14">
-          Pošaljite sliku. Javljamo se sa terminom.
+        <h2 data-title className="display h2 mb-10 max-w-[20ch] lg:mb-14">
+          Pošaljite sliku. Dobijate procjenu i termin.
         </h2>
         <div className="grid gap-6 lg:grid-cols-[1.150fr_1fr] lg:gap-8">
           <div data-rise className="rounded-[26px] bg-coal p-5 shadow-[inset_0_0_0_1px_#2a2b30] sm:p-8">
@@ -171,6 +174,19 @@ export function Contact({ selection, paint, onClear }: { selection: Selection; p
                   if (id !== 'slike' && errors[id]) setErrors((old) => ({ ...old, [id]: undefined }))
                 }}
                 className="grid gap-5">
+                <Segmented
+                  label="Ko šalje zahtjev"
+                  stretch
+                  options={[
+                    { id: 'privatno', name: 'Privatno vozilo' },
+                    { id: 'firma', name: 'Firma ili flota' },
+                  ]}
+                  value={company ? 'firma' : 'privatno'}
+                  onChange={(v) => {
+                    onCompany(v === 'firma')
+                    setErrors({})
+                  }}
+                />
                 <div className="grid gap-5 sm:grid-cols-2">
                   <Field id="ime" label="Ime i prezime" error={errors.ime}>
                     <input id="ime" name="ime" autoComplete="name" className="field" {...err('ime')} />
@@ -178,8 +194,18 @@ export function Contact({ selection, paint, onClear }: { selection: Selection; p
                   <Field id="telefon" label="Telefon" error={errors.telefon}>
                     <input id="telefon" name="telefon" type="tel" inputMode="tel" autoComplete="tel" placeholder="067 123 456" className="field" {...err('telefon')} />
                   </Field>
-                  <Field id="vozilo" label="Vozilo" error={errors.vozilo}>
-                    <input id="vozilo" name="vozilo" placeholder="Golf 7, 2016, siva" className="field" {...err('vozilo')} />
+                  {company && (
+                    <>
+                      <Field id="firma" label="Naziv firme" error={errors.firma}>
+                        <input id="firma" name="firma" autoComplete="organization" className="field" {...err('firma')} />
+                      </Field>
+                      <Field id="broj-vozila" label="Broj vozila">
+                        <input id="broj-vozila" name="broj-vozila" type="number" inputMode="numeric" min={1} className="field" />
+                      </Field>
+                    </>
+                  )}
+                  <Field id="vozilo" label={company ? 'Vozila' : 'Vozilo'} error={errors.vozilo}>
+                    <input id="vozilo" name="vozilo" placeholder={company ? 'Kombi i putnička vozila' : 'Golf 7, 2016, siva'} className="field" {...err('vozilo')} />
                   </Field>
                   <Field id="datum" label="Kada Vam odgovara">
                     <input id="datum" name="datum" type="date" min={today()} className="field" />
@@ -248,7 +274,7 @@ export function Contact({ selection, paint, onClear }: { selection: Selection; p
                 )}
 
                 <Button type="submit" look="paint" className="w-full" disabled={state.kind === 'sending'}>
-                  {state.kind === 'sending' ? 'Šaljem…' : BUSINESS.formEndpoint ? 'Zakaži termin' : 'Zakaži preko WhatsAppa'} <IconArrow />
+                  {state.kind === 'sending' ? 'Šaljem…' : `${company ? 'Zatraži ponudu' : 'Zakaži termin'}${BUSINESS.formEndpoint ? '' : ' preko WhatsAppa'}`} <IconArrow />
                 </Button>
                 {state.kind === 'failed' && (
                   <p role="alert" className="text-[#ff9a90]">

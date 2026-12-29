@@ -2,9 +2,9 @@ import { useRef, useState } from 'react'
 import { gsap, MOTION, useGSAP } from '../ui/motion'
 
 const CASES = [
-  { id: 'vrata', name: 'Vrata', damage: 'Udubljenje i ogrebotine do lima', work: 'Lim izvučen i poravnat, vrata lakirana, prelaz boje usklađen sa susjednim panelima.' },
-  { id: 'branik', name: 'Branik i krilo', damage: 'Parking udarac, lak skinut do podloge', work: 'Udubljenje poravnato, oštećeni lak skinut, novi sloj boje i laka u komori.' },
-  { id: 'grad', name: 'Grad na haubi', damage: 'Desetine sitnih udubljenja', work: 'Svako udubljenje obrađeno pojedinačno, hauba vraćena u ravan i ispolirana.' },
+  { id: 'vrata', name: 'Vrata', damage: 'Udubljenje i ogrebotine do lima', work: 'Lim izvučen u mjeru. Boja razlivena na susjedne panele, pa se prelaz ne vidi.' },
+  { id: 'branik', name: 'Branik i krilo', damage: 'Parking udarac, lak skinut do podloge', work: 'Forma vraćena, podloga obnovljena, baza i lak naneseni u komori.' },
+  { id: 'grad', name: 'Grad na haubi', damage: 'Desetine sitnih udubljenja, lak čitav', work: 'Udubljenja izvučena jedno po jedno. Odsjaj preko haube ponovo je ravan.' },
 ]
 
 export function BeforeAfter() {
