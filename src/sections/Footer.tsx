@@ -1,15 +1,16 @@
 import { BUSINESS } from '../config'
 import { tel, viber, whatsapp } from '../links'
-import { LINKS, Wordmark } from './Nav'
+import { Logo } from '../ui/Logo'
+import { LINKS } from './Nav'
 
 export function Footer() {
   return (
     <footer className="carbon border-t border-line pt-14 pb-28 sm:pb-14">
       <div className="wrap grid gap-10 md:grid-cols-[1fr_auto_auto] md:gap-20">
         <div>
-          <Wordmark />
+          <Logo className="h-[42px]" />
           <p className="mt-3 max-w-[34ch] text-ash">
-            Auto-limarija i lakiranje, {BUSINESS.owner}. {BUSINESS.street}, {BUSINESS.city}.
+            {BUSINESS.owner}. Limarija, lakiranje i korekcija laka. {BUSINESS.street}, {BUSINESS.city}.
           </p>
         </div>
         <ul className="grid grid-cols-2 gap-x-10 md:grid-cols-1">

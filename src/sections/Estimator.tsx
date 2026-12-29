@@ -115,10 +115,10 @@ export function Estimator({ selection, onChange }: { selection: Selection; onCha
       <div className="wrap">
         <div className="mb-10 grid gap-5 lg:mb-14 lg:grid-cols-[1fr_minmax(0,26rem)] lg:items-end">
           <h2 data-title className="display h2 max-w-[15ch]">
-            Pokažite gdje boli. Cijenu vidite odmah.
+            Označite štetu. Cijenu vidite odmah.
           </h2>
           <p data-rise className="text-[#c9cad0]">
-            Izaberite vrstu oštećenja, pa dodirnite dijelove na autu. Za svaki dio oštećenje možete promijeniti naknadno.
+            Izaberite vrstu oštećenja i dodirnite dijelove na crtežu. Raspon pošaljite Lazaru jednim dodirom.
           </p>
         </div>
 
@@ -198,7 +198,7 @@ export function Estimator({ selection, onChange }: { selection: Selection; onCha
             <div className="mt-auto pt-7">
               <p className="text-ash">Okvirna cijena</p>
               <p className="display text-[clamp(2.2rem,4.4vw,3.6rem)] tabular-nums">{list.length ? <Amount value={sum} /> : '0 €'}</p>
-              <p className="mt-2 mb-5 text-[0.95rem] leading-snug text-ash">Tačna cijena se dogovara nakon pregleda vozila. Dijelovi za zamjenu nijesu uračunati.</p>
+              <p className="mt-2 mb-5 text-[0.95rem] leading-snug text-ash">Raspon je okviran. Konačnu cijenu dobijate nakon pregleda, prije početka rada. Novi dijelovi nijesu uračunati.</p>
               <div className="grid gap-2.5 sm:grid-cols-2">
                 <Button look="paint" className="sm:col-span-2" disabled={!list.length} onClick={() => open(whatsapp(message), '_blank', 'noopener')}>
                   <IconWhatsApp /> Pošalji na WhatsApp

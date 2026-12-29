@@ -83,7 +83,7 @@ export function Hero({ paint, onChange }: { paint: Paint; onChange: (p: Partial<
           ))}
         </h1>
         <div data-fade className="lg:pointer-events-auto lg:pt-3">
-          <p className="max-w-[40ch] text-[#c9cad0]">Limarija i lakiranje u radionici Lazara Mujovića na Kakarickoj gori, Podgorica.</p>
+          <p className="max-w-[40ch] text-[#c9cad0]">Lazar Mujović, preko 10 godina u limariji, lakiranju i korekciji laka. Od gradskih do luksuznih automobila.</p>
           <div className="mt-5 hidden gap-3 lg:flex">
             <Button href="#procjena" look="paint">
               Izračunaj cijenu <IconArrow />

@@ -2,10 +2,10 @@ import { useRef, useState } from 'react'
 import { gsap, MOTION, ScrollTrigger, useGSAP } from '../ui/motion'
 
 const STEPS = [
-  { title: 'Procjena', text: 'Pregledamo oštećenje, i ono ispod laka. Dobijate cijenu i rok prije nego što išta krene.', alt: 'Automobil sa oštećenim branikom i krilom' },
-  { title: 'Limarija', text: 'Izvlačimo, ravnamo i pripremamo podlogu. Dok površina nije ravna, boja čeka.', alt: 'Automobil u sivoj podlozi, spreman za boju' },
-  { title: 'Komora', text: 'Boja izmiksana za Vaš auto ide sloj po sloj, zatim lak i sušenje pod kontrolisanom temperaturom.', alt: 'Automobil tokom farbanja, crvena boja prelazi preko sive podloge' },
-  { title: 'Kontrola kvaliteta i predaja', text: 'Gledamo svaki panel pod jakim svjetlom. Auto preuzimate kad prođe naš pregled, pa Vaš.', alt: 'Završen crveni automobil na dnevnom svjetlu' },
+  { title: 'Procjena', text: 'Pregled oštećenja, i onog ispod laka. Cijenu i rok znate prije početka rada.', alt: 'Automobil sa oštećenim branikom i krilom' },
+  { title: 'Limarija', text: 'Izvlačenje, ravnanje i podloga. Boja ne ide na površinu koja nije ravna.', alt: 'Automobil u sivoj podlozi, spreman za boju' },
+  { title: 'Komora', text: 'Baza se nanosi sloj po sloj, preko nje bezbojni lak. Svaki sloj ima svoje vrijeme sušenja.', alt: 'Automobil tokom farbanja, crvena boja prelazi preko sive podloge' },
+  { title: 'Kontrola kvaliteta i predaja', text: 'Nijansa, zazori i površina provjeravaju se pod jakim svjetlom. Vozilo preuzimate nakon zajedničkog pregleda.', alt: 'Završen crveni automobil na dnevnom svjetlu' },
 ]
 
 export function Process() {

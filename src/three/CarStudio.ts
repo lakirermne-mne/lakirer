@@ -198,6 +198,12 @@ export class CarStudio {
     this.parts.uniforms.uDamage.value = kind
   }
 
+  /** Samo auto, bez poda i odraza (za izrezane fotografije). */
+  bare() {
+    this.floor.visible = false
+    this.mirror!.visible = false
+  }
+
   /** Zaustavlja mlaz na pola puta (za fotografije procesa). */
   freezeSweep(from: string, at: number) {
     const { uFrom, uSweep } = this.parts.uniforms

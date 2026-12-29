@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BUSINESS } from '../config'
 import { tel } from '../links'
+import { Logo } from '../ui/Logo'
 import { IconClose, IconPhone } from '../ui/primitives'
 
 export const LINKS = [
@@ -8,15 +9,11 @@ export const LINKS = [
   ['#prije-poslije', 'Prije i poslije'],
   ['#procjena', 'Procjena'],
   ['#usluge', 'Usluge'],
-  ['#radionica', 'Radionica'],
+  ['#tehnologija', 'Tehnologija'],
+  ['#lazar', 'Lazar Mujović'],
+  ['#flote', 'Flote'],
   ['#kontakt', 'Kontakt'],
 ]
-
-export const Wordmark = () => (
-  <span className="text-[1.2rem] font-[720] tracking-[-0.02em] [font-stretch:122%]">
-    Lakirer<span className="text-paint">.me</span>
-  </span>
-)
 
 export function Nav() {
   const [solid, setSolid] = useState(false)
@@ -31,7 +28,7 @@ export function Nav() {
   useEffect(() => {
     if (!open) return
     const key = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
-    const wide = matchMedia('(min-width: 1024px)')
+    const wide = matchMedia('(min-width: 1280px)')
     const close = () => setOpen(false)
     document.body.style.overflow = 'hidden'
     addEventListener('keydown', key)
@@ -47,9 +44,9 @@ export function Nav() {
     <header className={`fixed inset-x-0 top-0 z-40 transition-[background-color,backdrop-filter] duration-500 ${solid || open ? 'bg-ink/85 backdrop-blur-xl' : ''}`}>
       <div className="wrap flex h-[72px] items-center justify-between gap-6">
         <a href="#studio" aria-label="Lakirer.me, početak" className="py-2" onClick={() => setOpen(false)}>
-          <Wordmark />
+          <Logo className="h-[30px] sm:h-[34px]" />
         </a>
-        <nav aria-label="Glavna navigacija" className="hidden gap-7 text-[0.98rem] lg:flex">
+        <nav aria-label="Glavna navigacija" className="hidden gap-6 text-[0.98rem] whitespace-nowrap xl:flex">
           {LINKS.slice(1).map(([href, name]) => (
             <a key={href} href={href} className="py-2 text-ash transition-colors hover:text-silver">
               {name}
@@ -61,7 +58,7 @@ export function Nav() {
             <IconPhone />
             <span className="hidden whitespace-nowrap sm:inline">{BUSINESS.phoneDisplay}</span>
           </a>
-          <button type="button" aria-expanded={open} aria-controls="meni" aria-label={open ? 'Zatvori meni' : 'Otvori meni'} onClick={() => setOpen(!open)} className="grid size-11 place-items-center rounded-full lg:hidden">
+          <button type="button" aria-expanded={open} aria-controls="meni" aria-label={open ? 'Zatvori meni' : 'Otvori meni'} onClick={() => setOpen(!open)} className="grid size-11 place-items-center rounded-full xl:hidden">
             {open ? (
               <IconClose />
             ) : (
@@ -74,11 +71,11 @@ export function Nav() {
         </div>
       </div>
       {open && (
-        <nav id="meni" aria-label="Mobilni meni" className="h-[calc(100dvh-72px)] overflow-y-auto bg-ink lg:hidden">
+        <nav id="meni" aria-label="Mobilni meni" className="h-[calc(100dvh-72px)] overflow-y-auto bg-ink xl:hidden">
           <ul className="wrap grid pt-6">
             {LINKS.map(([href, name]) => (
               <li key={href} className="border-b border-line">
-                <a href={href} onClick={() => setOpen(false)} className="display block py-5 text-[1.9rem]">
+                <a href={href} onClick={() => setOpen(false)} className="display block py-4 text-[1.7rem]">
                   {name}
                 </a>
               </li>

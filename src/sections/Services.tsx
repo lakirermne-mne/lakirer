@@ -117,7 +117,7 @@ export function Services({ paint }: { paint: Paint }) {
     <section id="usluge" className="py-[clamp(72px,10vw,150px)]">
       <div className="wrap">
         <h2 data-title className="display h2 mb-10 max-w-[17ch] lg:mb-14">
-          Lim, boja i sjaj pod jednim krovom.
+          Od iskrivljenog lima do završnog sjaja.
         </h2>
         <div className="grid gap-4 lg:grid-cols-6">
           <Spot className="lg:col-span-4">
@@ -126,12 +126,12 @@ export function Services({ paint }: { paint: Paint }) {
               <div className="absolute inset-0 bg-gradient-to-t from-coal to-transparent to-45%" />
             </div>
             <div className="p-6 pt-2 sm:p-8 sm:pt-2">
-              <Copy title="Auto-limarija i izvlačenje na šablonu">Karoserija se vraća na fabričke mjere. Lim izvlačimo i ravnamo dok odsjaj preko panela ne postane prava linija.</Copy>
+              <Copy title="Auto-limarija i izvlačenje na šablonu">Karoserija se izvlači do fabričkih mjera, a lim ravna dok odsjaj preko panela ne postane prava linija.</Copy>
             </div>
           </Spot>
           <Spot className="lg:col-span-2">
             <div className="flex h-full flex-col p-6 sm:p-8">
-              <Copy title="Kompjutersko miksanje boja">Nijansu određujemo prema Vašem autu, sa svim godinama sunca na njemu, i miksamo je do punog pogotka.</Copy>
+              <Copy title="Kompjutersko miksanje boja">Boja se miksa prema stvarnom laku na vozilu, sa svim godinama sunca, a ne samo prema fabričkoj šifri.</Copy>
               <div className="mt-auto">
                 <Mix paint={paint} />
               </div>
@@ -143,7 +143,7 @@ export function Services({ paint }: { paint: Paint }) {
               <div className="absolute inset-0 bg-gradient-to-t from-coal to-transparent to-40%" />
             </div>
             <div className="p-6 pt-2 sm:p-8 sm:pt-2">
-              <Copy title="Poliranje i keramička zaštita">Skidamo tragove pranja i sitne ogrebotine, pa lak zatvaramo keramikom. Voda se skuplja u kapi i odlazi.</Copy>
+              <Copy title="Poliranje i keramička zaštita">Korekcija uklanja tragove pranja i sitne ogrebotine. Keramika zatim čuva sjaj i odbija vodu i prljavštinu.</Copy>
             </div>
           </Spot>
           <Spot className="lg:col-span-4">
@@ -152,13 +152,13 @@ export function Services({ paint }: { paint: Paint }) {
               <div className="absolute inset-0 bg-gradient-to-t from-coal to-transparent to-45%" />
             </div>
             <div className="p-6 pt-2 sm:p-8 sm:pt-2">
-              <Copy title="Lakiranje u profesionalnoj komori">Čist vazduh, stabilna temperatura i ravnomjerno svjetlo. Lak se suši bez prašine i dobija dubinu koju dvorište ne može dati.</Copy>
+              <Copy title="Lakiranje u profesionalnoj komori">Pojedinačni panel ili cijelo vozilo. Sjaj, metalik, mat i perla, sa istom debljinom i dubinom laka od branika do branika.</Copy>
             </div>
           </Spot>
           <Spot className="lg:col-span-6">
             <div className="grid h-full md:grid-cols-2">
               <div className="self-center p-6 sm:p-8 lg:p-12">
-                <Copy title="Sanacija štete od grada">Hauba puna udubljenja ne mora na otpad. Gdje je lak ostao čitav, lim ravnamo bez farbanja. Gdje nije, radimo panel do kraja.</Copy>
+                <Copy title="Sanacija štete od grada">Gdje je lak ostao čitav, udubljenja se izvlače bez farbanja i originalni lak ostaje na vozilu. Gdje je pukao, panel se lakira do kraja.</Copy>
               </div>
               <div className="relative min-h-64 md:min-h-88">
                 <img src="./stills/grad-prije.webp" width={1600} height={1000} loading="lazy" alt="Plava hauba sa udubljenjima od grada" className="absolute inset-0 size-full object-cover" />
