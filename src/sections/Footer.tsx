@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { BUSINESS } from '../config'
 import { directions, tel, viber, whatsapp } from '../links'
-import { IconArrow, IconInstagram, IconMail, IconPhone, IconPin, IconViber, IconWhatsApp } from '../ui/primitives'
+import { AppIcon, IconArrow, IconInstagram, IconMail, IconPhone, IconPin } from '../ui/primitives'
 import { StudioBadge } from '../ui/StudioBadge'
 import { Logo } from '../ui/Logo'
 import { Partners } from './Partners'
@@ -16,8 +16,8 @@ const SECTIONS = [
 ]
 
 const out = { target: '_blank', rel: 'noopener noreferrer' }
-const link = 'inline-flex min-h-11 items-center gap-2.5 text-ash transition-colors hover:text-silver lg:min-h-9'
-const chat = 'inline-flex min-h-11 items-center gap-2 rounded-full px-3.5 text-[0.95rem] font-semibold whitespace-nowrap transition-[filter] duration-300 hover:brightness-110'
+const link = 'inline-flex whitespace-nowrap min-h-11 items-center gap-2.5 text-ash transition-colors hover:text-silver lg:min-h-9'
+const chat = 'inline-flex min-h-11 items-center gap-2 rounded-full pr-4 text-[0.95rem] font-semibold whitespace-nowrap transition-[filter] duration-300 hover:brightness-110'
 
 const Column = ({ title, children }: { title: string; children: ReactNode }) => (
   <div>
@@ -29,7 +29,7 @@ const Column = ({ title, children }: { title: string; children: ReactNode }) => 
 export function Footer() {
   return (
     <footer className="carbon border-t border-line">
-      <div className="wrap grid gap-8 py-10 md:grid-cols-2 lg:grid-cols-[repeat(4,auto)] lg:justify-between lg:py-12">
+      <div className="wrap grid gap-8 py-10 md:grid-cols-2 lg:grid-cols-[repeat(4,auto)] lg:gap-x-6 lg:justify-between lg:py-12">
         <div>
           <Logo className="h-[42px]" />
           <p className="mt-3 max-w-[32ch] text-ash">{BUSINESS.owner}, preko 10 godina iskustva. Limarija i lakiranje po OEM standardu.</p>
@@ -37,7 +37,7 @@ export function Footer() {
             <IconInstagram /> {BUSINESS.instagramDisplay}
           </a>
           <div className="mt-3">
-            <a href="#procjena" className={`${chat} px-5 shadow-[inset_0_0_0_1px_#44464d] hover:shadow-[inset_0_0_0_1px_#a2a4ab]`}>
+            <a href="#procjena" className={`${chat} pl-5 shadow-[inset_0_0_0_1px_#44464d] hover:shadow-[inset_0_0_0_1px_#a2a4ab]`}>
               Zatraži procjenu <IconArrow />
             </a>
           </div>
@@ -55,15 +55,15 @@ export function Footer() {
         </Column>
         <Column title="Direktan kontakt">
           <div className="grid justify-items-start">
-            <a href={tel} className={`${link} whitespace-nowrap`}>
+            <a href={tel} className={link}>
               <IconPhone /> {BUSINESS.phoneDisplay}
             </a>
-            <div className="my-1.5 flex flex-wrap gap-2">
-              <a href={whatsapp()} {...out} className={`${chat} bg-[#25d366] text-[#06210f]`}>
-                <IconWhatsApp /> WhatsApp
+            <div className="my-1.5 flex gap-2">
+              <a href={whatsapp()} {...out} className={`${chat} bg-[#1d1e23] pl-2 shadow-[inset_0_0_0_1px_#3a3c43]`}>
+                <AppIcon app="whatsapp" /> WhatsApp
               </a>
-              <a href={viber} className={`${chat} bg-[#6c57e8] text-white`}>
-                <IconViber /> Viber
+              <a href={viber} className={`${chat} bg-[#1d1e23] pl-2 shadow-[inset_0_0_0_1px_#3a3c43]`}>
+                <AppIcon app="viber" /> Viber
               </a>
             </div>
             <a href={`mailto:${BUSINESS.email}`} className={link}>

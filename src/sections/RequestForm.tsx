@@ -4,7 +4,7 @@ import { BUSINESS, FINISHES } from '../config'
 import { summary, type Selection } from '../estimate'
 import { copy, tel, viber, whatsapp } from '../links'
 import { compress } from '../photos'
-import { Button, IconArrow, IconCamera, IconClose, IconImage, IconPhone, IconViber, IconWhatsApp, Segmented } from '../ui/primitives'
+import { AppIcon, Button, IconArrow, IconCamera, IconClose, IconImage, IconPhone, Segmented } from '../ui/primitives'
 
 const MAX_PHOTOS = 4
 type Photo = { id: number; name: string; url?: string; file?: File }
@@ -177,6 +177,7 @@ export function RequestForm({ selection, paint, company, onCompany, onDone }: { 
     const values = read()
     if (!values) return
     setCopied(await copy(message(values)))
+    dispatchEvent(new Event('viber'))
     location.href = viber
   }
 
@@ -234,7 +235,7 @@ export function RequestForm({ selection, paint, company, onCompany, onDone }: { 
           <div className="flex flex-wrap gap-3">
             {state.kind === 'whatsapp' && (
               <Button look="paint" href={state.url} target="_blank" rel="noopener noreferrer">
-                <IconWhatsApp /> Otvori ponovo
+                <AppIcon app="whatsapp" /> Otvori ponovo
               </Button>
             )}
             {state.kind === 'whatsapp' && canShare && (
@@ -387,10 +388,10 @@ export function RequestForm({ selection, paint, company, onCompany, onDone }: { 
             </div>
           )}
           <Button look="ghost" className="w-full" onClick={viaWhatsApp}>
-            <IconWhatsApp /> Pošalji direktno na WhatsApp
+            <AppIcon app="whatsapp" /> Pošalji direktno na WhatsApp
           </Button>
           <Button look="ghost" className="w-full" onClick={viaViber}>
-            <IconViber /> Pošalji direktno na Viber
+            <AppIcon app="viber" /> Pošalji direktno na Viber
           </Button>
           <p role="status" className="text-center text-[0.95rem] text-[#c9cad0] empty:hidden">
             {copied && 'Poruka je kopirana. Zalijepite je u Viber razgovor.'}
