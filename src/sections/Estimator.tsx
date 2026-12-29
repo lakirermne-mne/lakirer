@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import type { Paint } from '../App'
-import { DAMAGES, EMPTY, euro, EXTRAS, lines, PARTS, total, type DamageId, type ExtraId, type PartId, type Selection } from '../estimate'
+import { DAMAGES, EMPTY, euro, EXTRAS, lines, PARTS, priced, priceLabel, total, unpriced, type DamageId, type ExtraId, type PartId, type Selection } from '../estimate'
 import { gsap, useGSAP } from '../ui/motion'
 import { IconClose } from '../ui/primitives'
 import { RequestForm } from './RequestForm'
@@ -135,11 +135,12 @@ export function Estimator({ selection, onChange, company, onCompany, paint }: { 
               <legend className="mb-3 text-ash">Dodatne usluge</legend>
               <div className="grid grid-cols-2 gap-2">
                 {(Object.keys(EXTRAS) as ExtraId[]).map((id) => (
-                  <label key={id} className={`flex min-h-18 items-center gap-3 rounded-2xl px-3 py-3 sm:px-4 ${card}`}>
+                  <label key={id} className={`flex min-h-18 items-center gap-3 rounded-2xl px-3 py-3 sm:px-4 ${EXTRAS[id].hint ? 'col-span-2' : ''} ${card}`}>
                     <input type="checkbox" id={`usluga-${id}`} className="size-5 shrink-0 accent-paint" checked={selection.extras.includes(id)} onChange={() => extra(id)} />
                     <span>
                       <span className="block leading-tight font-semibold">{EXTRAS[id].name}</span>
-                      <span className="text-[0.95rem] whitespace-nowrap text-ash tabular-nums">{euro(EXTRAS[id].price)}</span>
+                      {EXTRAS[id].hint && <span className="mt-1 block text-[0.95rem] leading-snug text-ash">{EXTRAS[id].hint}</span>}
+                      <span className="text-[0.95rem] whitespace-nowrap text-ash tabular-nums">{EXTRAS[id].price ? priceLabel(EXTRAS[id].price) : 'Cijena po dogovoru'}</span>
                     </span>
                   </label>
                 ))}
@@ -151,7 +152,8 @@ export function Estimator({ selection, onChange, company, onCompany, paint }: { 
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-ash">Okvirna cijena</p>
-                <p className="display text-[clamp(2.200rem,4.200vw,3.500rem)] tabular-nums">{list.length ? <Amount value={total(list)} /> : '0 €'}</p>
+                <p className="display text-[clamp(2.200rem,4.200vw,3.500rem)] tabular-nums">{!list.length ? '0 €' : priced(list) ? <Amount value={total(list)} /> : 'Po dogovoru'}</p>
+                {priced(list) && unpriced(list) && <p className="text-[#c9cad0]">+ {unpriced(list)}, po dogovoru</p>}
               </div>
               {list.length > 0 && (
                 <button type="button" onClick={() => onChange(EMPTY)} className="-mt-2 min-h-11 shrink-0 text-[0.95rem] text-ash underline underline-offset-4 hover:text-silver">
@@ -185,7 +187,7 @@ export function Estimator({ selection, onChange, company, onCompany, paint }: { 
                           </select>
                         )}
                       </span>
-                      <span className="whitespace-nowrap tabular-nums">{euro(l.price)}</span>
+                      <span className="whitespace-nowrap tabular-nums">{priceLabel(l.price)}</span>
                       <button type="button" aria-label={`Ukloni: ${l.name}`} onClick={() => (isPart ? toggle(l.id as PartId) : extra(l.id as ExtraId))} className="-mr-2 grid size-11 place-items-center rounded-full text-ash hover:text-silver">
                         <IconClose />
                       </button>

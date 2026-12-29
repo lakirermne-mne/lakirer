@@ -30,11 +30,13 @@ export const DAMAGES = [
 
 export type DamageId = (typeof DAMAGES)[number]['id']
 
-export const EXTRAS = {
-  kompletno: { name: 'Cijelo vozilo, farbanje', price: [1400, 2400] as Range },
-  felne: { name: 'Felne, 4 komada', price: [160, 280] as Range },
-  poliranje: { name: 'Poliranje', price: [120, 200] as Range },
-  keramika: { name: 'Keramička zaštita', price: [300, 500] as Range },
+export const EXTRAS: Record<'kompletno' | 'felne' | 'poliranje' | 'keramika' | 'enterijer', { name: string; price: Range | null; hint?: string }> = {
+  kompletno: { name: 'Cijelo vozilo, farbanje', price: [1400, 2400] },
+  felne: { name: 'Felne, 4 komada', price: [160, 280] },
+  poliranje: { name: 'Poliranje', price: [120, 200] },
+  keramika: { name: 'Keramička zaštita', price: [300, 500] },
+  /** Bez iznosa (null) piše „po dogovoru“. Za okvirnu cijenu upisati npr. [60, 120]. */
+  enterijer: { name: 'Dubinsko čišćenje', price: null, hint: 'Sjedišta, tepisi, nebo i koža. Ekstrakcija, para i ozon.' },
 }
 export type ExtraId = keyof typeof EXTRAS
 
@@ -49,7 +51,8 @@ export interface Line {
   id: string
   name: string
   detail: string
-  price: Range
+  /** null: cijena po dogovoru */
+  price: Range | null
 }
 
 export function lines({ parts, extras }: Selection): Line[] {
@@ -65,16 +68,21 @@ export function lines({ parts, extras }: Selection): Line[] {
   return out
 }
 
-export const total = (list: Line[]): Range => list.reduce<Range>((t, l) => [t[0] + l.price[0], t[1] + l.price[1]], [0, 0])
+export const total = (list: Line[]): Range => list.reduce<Range>((t, l) => (l.price ? [t[0] + l.price[0], t[1] + l.price[1]] : t), [0, 0])
+export const priced = (list: Line[]) => list.some((l) => l.price)
+/** Stavke koje nijesu u zbiru, npr. „dubinsko čišćenje“. */
+export const unpriced = (list: Line[]) => list.filter((l) => !l.price).map((l) => l.name.toLowerCase()).join(', ')
 
 const nf = new Intl.NumberFormat('de-DE')
 export const euro = ([a, b]: Range) => (b === 0 ? 'uračunato' : a === b ? `${nf.format(a)} €` : `${nf.format(a)}–${nf.format(b)} €`)
+
+export const priceLabel = (p: Range | null) => (p ? euro(p) : 'po dogovoru')
 
 export function summary(selection: Selection) {
   const list = lines(selection)
   if (!list.length) return ''
   return [
-    ...list.map((l) => `• ${l.name}${l.detail ? `: ${l.detail.toLowerCase()}` : ''} (${euro(l.price)})`),
-    `Okvirno ukupno: ${euro(total(list))}`,
+    ...list.map((l) => `• ${l.name}${l.detail ? `: ${l.detail.toLowerCase()}` : ''} (${priceLabel(l.price)})`),
+    ...(priced(list) ? [`Okvirno ukupno: ${euro(total(list))}${unpriced(list) ? ` + ${unpriced(list)}` : ''}`] : []),
   ].join('\n')
 }

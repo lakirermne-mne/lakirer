@@ -2,7 +2,7 @@ import { useMemo, useRef } from 'react'
 import type { Paint } from '../App'
 import { recipe } from '../color'
 import { gsap, MOTION, useGSAP } from '../ui/motion'
-import { Spot } from '../ui/primitives'
+import { Button, IconArrow, Spot } from '../ui/primitives'
 
 /** Linije odsjaja preko udubljenja: ispravljaju se dok skrolujete, kao kad se lim izvlači. */
 function StraighteningLines() {
@@ -105,6 +105,38 @@ function Mix({ paint }: { paint: Paint }) {
   )
 }
 
+/** Čista strana prelazi preko isprljanog sjedišta dok skrolujete. */
+function SeatCleaning() {
+  const ref = useRef<HTMLDivElement>(null)
+  useGSAP(
+    () => {
+      const draw = (p: number) => ref.current!.style.setProperty('--p', `${p}%`)
+      draw(56)
+      gsap.matchMedia().add(MOTION, () => {
+        const s = { v: 14 }
+        draw(14)
+        gsap.to(s, { v: 80, ease: 'none', onUpdate: () => draw(s.v), scrollTrigger: { trigger: ref.current, start: 'top 80%', end: 'bottom 45%', scrub: 0.6 } })
+      })
+    },
+    { scope: ref },
+  )
+  const img = 'absolute inset-0 size-full object-cover'
+  return (
+    <div ref={ref} className="relative min-h-64 overflow-hidden sm:min-h-80 lg:min-h-full">
+      <img src="./stills/sjediste-prije.webp" width={1120} height={880} loading="lazy" alt="Prošiveno sjedište sa mrljama, koje postaje čisto" className={img} />
+      <div className="absolute inset-0 bg-white/85 [clip-path:polygon(0_0,calc(var(--p)+10.500%)_0,calc(var(--p)-9.500%)_100%,0_100%)]" />
+      <img src="./stills/sjediste-poslije.webp" width={1120} height={880} loading="lazy" alt="" className={`${img} brightness-125 [clip-path:polygon(0_0,calc(var(--p)+10%)_0,calc(var(--p)-10%)_100%,0_100%)]`} />
+    </div>
+  )
+}
+
+const INTERIOR = [
+  ['Ekstrakcija pod pritiskom', 'Izvlači nečistoće, mrlje i alergene iz sjedišta, tepiha i neba, bez prekomjernog kvašenja.'],
+  ['Čišćenje suvom parom', 'Visoka temperatura čisti ventilacione otvore, plastiku i uske spojeve bez agresivnih hemikalija.'],
+  ['Ozoniranje kabine', 'Neutrališe mirise duvanskog dima, vlage i kućnih ljubimaca i smanjuje prisustvo bakterija.'],
+  ['Njega kože i plastike', 'pH-neutralni preparati njeguju kožu, čiste alkantaru i štite plastiku od UV zračenja.'],
+]
+
 const Copy = ({ title, children }: { title: string; children: string }) => (
   <>
     <h3 className="display text-[clamp(1.45rem,2.3vw,2rem)] leading-[1.080]">{title}</h3>
@@ -112,7 +144,7 @@ const Copy = ({ title, children }: { title: string; children: string }) => (
   </>
 )
 
-export function Services({ paint }: { paint: Paint }) {
+export function Services({ paint, onInterior }: { paint: Paint; onInterior: () => void }) {
   return (
     <section id="usluge" className="py-[clamp(72px,10vw,150px)]">
       <div className="wrap">
@@ -163,6 +195,31 @@ export function Services({ paint }: { paint: Paint }) {
               <div className="relative min-h-64 md:min-h-88">
                 <img src="./stills/grad-prije.webp" width={1600} height={1000} loading="lazy" alt="Plava hauba sa udubljenjima od grada" className="absolute inset-0 size-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-coal to-transparent to-35% md:bg-gradient-to-r" />
+              </div>
+            </div>
+          </Spot>
+          <Spot className="lg:col-span-6">
+            <div className="grid h-full lg:grid-cols-[1fr_1.250fr]">
+              <SeatCleaning />
+              <div className="p-6 sm:p-8 lg:p-12">
+                <Copy title="Dubinsko čišćenje vozila">Pored limarije i lakiranja, radimo i kompletno osvježenje enterijera, savremenim mašinama za ekstrakciju, paru i ozon.</Copy>
+                <dl className="mt-7 grid gap-x-8 gap-y-5 border-t border-line pt-6 sm:grid-cols-2">
+                  {INTERIOR.map(([title, text]) => (
+                    <div key={title}>
+                      <dt className="font-semibold">{title}</dt>
+                      <dd className="mt-1 leading-snug text-[#b4b7be]">{text}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="mt-7 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="max-w-[38ch] leading-snug">
+                    <span className="block font-semibold">Kompletna obnova vozila, spolja i iznutra.</span>
+                    <span className="text-[#b4b7be]">Za privatna vozila, pripremu za prodaju i flote.</span>
+                  </p>
+                  <Button href="#procjena" onClick={onInterior} className="shrink-0 max-sm:w-full">
+                    Dodaj u procjenu <IconArrow />
+                  </Button>
+                </div>
               </div>
             </div>
           </Spot>

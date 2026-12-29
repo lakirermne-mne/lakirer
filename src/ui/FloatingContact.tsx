@@ -8,9 +8,16 @@ export function FloatingContact() {
   const [footer, setFooter] = useState(false)
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setPast(!e.isIntersecting), { rootMargin: '0px 0px -55% 0px' })
-    const end = new IntersectionObserver(([e]) => setFooter(e.isIntersecting), { rootMargin: '0px 0px -80px 0px' })
+    const visible = new Set<Element>()
+    const end = new IntersectionObserver(
+      (list) => {
+        for (const e of list) visible[e.isIntersecting ? 'add' : 'delete'](e.target)
+        setFooter(visible.size > 0)
+      },
+      { rootMargin: '0px 0px -40px 0px' },
+    )
     io.observe(document.getElementById('studio')!)
-    end.observe(document.querySelector('footer')!)
+    document.querySelectorAll('footer, #nanostar').forEach((el) => end.observe(el))
     return () => {
       io.disconnect()
       end.disconnect()
