@@ -1,0 +1,41 @@
+import { BUSINESS } from '../config'
+import { tel, viber, whatsapp } from '../links'
+import { LINKS, Wordmark } from './Nav'
+
+export function Footer() {
+  return (
+    <footer className="carbon border-t border-line pt-14 pb-28 sm:pb-14">
+      <div className="wrap grid gap-10 md:grid-cols-[1fr_auto_auto] md:gap-20">
+        <div>
+          <Wordmark />
+          <p className="mt-3 max-w-[34ch] text-ash">
+            Auto-limarija i lakiranje, {BUSINESS.owner}. {BUSINESS.street}, {BUSINESS.city}.
+          </p>
+        </div>
+        <ul className="grid grid-cols-2 gap-x-10 md:grid-cols-1">
+          {LINKS.map(([href, name]) => (
+            <li key={href}>
+              <a href={href} className="inline-block py-1.5 text-ash transition-colors hover:text-silver">
+                {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <ul>
+          {[
+            [tel, BUSINESS.phoneDisplay],
+            [whatsapp(), 'WhatsApp'],
+            [viber, 'Viber'],
+          ].map(([href, name]) => (
+            <li key={name}>
+              <a href={href} className="inline-block py-1.5 whitespace-nowrap text-ash transition-colors hover:text-silver">
+                {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="text-[0.95rem] text-ash md:col-span-3">© {new Date().getFullYear()} Lakirer.me</p>
+      </div>
+    </footer>
+  )
+}

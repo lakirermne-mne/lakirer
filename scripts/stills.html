@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#0b0b0d}#box{width:100vw;height:100vh}canvas{width:100%;height:100%;display:block}</style>
+<div id="box"><canvas id="c"></canvas></div>
+<script type="module">
+import { CarStudio } from '/src/three/CarStudio.ts'
+window.make = async (o) => {
+  window.studio?.dispose()
+  const c = document.createElement('canvas'); document.getElementById('box').replaceChildren(c)
+  window.studio = await CarStudio.create(c, { modelUrl: '/car/body.bin', still: true, ...o })
+}
+window.ready = true
+</script>
