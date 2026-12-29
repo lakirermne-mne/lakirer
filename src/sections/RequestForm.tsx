@@ -4,7 +4,7 @@ import { BUSINESS, FINISHES } from '../config'
 import { summary, type Selection } from '../estimate'
 import { copy, tel, viber, whatsapp } from '../links'
 import { compress } from '../photos'
-import { Button, IconArrow, IconCamera, IconClose, IconImage, IconPhone, IconWhatsApp, Segmented } from '../ui/primitives'
+import { Button, IconArrow, IconCamera, IconClose, IconImage, IconPhone, IconViber, IconWhatsApp, Segmented } from '../ui/primitives'
 
 const MAX_PHOTOS = 4
 type Photo = { id: number; name: string; url?: string; file?: File }
@@ -170,7 +170,7 @@ export function RequestForm({ selection, paint, company, onCompany, onDone }: { 
     const values = read()
     if (!values) return
     const url = whatsapp(message(values))
-    window.open(url, '_blank', 'noopener')
+    window.open(url, '_blank', 'noopener,noreferrer')
     setState({ kind: 'whatsapp', url })
   }
   const viaViber = async () => {
@@ -233,7 +233,7 @@ export function RequestForm({ selection, paint, company, onCompany, onDone }: { 
           </p>
           <div className="flex flex-wrap gap-3">
             {state.kind === 'whatsapp' && (
-              <Button look="paint" href={state.url} target="_blank" rel="noopener">
+              <Button look="paint" href={state.url} target="_blank" rel="noopener noreferrer">
                 <IconWhatsApp /> Otvori ponovo
               </Button>
             )}
@@ -389,9 +389,9 @@ export function RequestForm({ selection, paint, company, onCompany, onDone }: { 
           <Button look="ghost" className="w-full" onClick={viaWhatsApp}>
             <IconWhatsApp /> Pošalji direktno na WhatsApp
           </Button>
-          <button type="button" onClick={viaViber} className="min-h-11 text-ash underline underline-offset-4 hover:text-silver">
-            Pošalji na Viber
-          </button>
+          <Button look="ghost" className="w-full" onClick={viaViber}>
+            <IconViber /> Pošalji direktno na Viber
+          </Button>
           <p role="status" className="text-center text-[0.95rem] text-[#c9cad0] empty:hidden">
             {copied && 'Poruka je kopirana. Zalijepite je u Viber razgovor.'}
           </p>

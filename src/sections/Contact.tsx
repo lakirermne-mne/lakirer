@@ -1,10 +1,10 @@
 import { BUSINESS } from '../config'
-import { directions, mapEmbed, tel } from '../links'
-import { Button, IconInstagram, IconPhone, IconPin } from '../ui/primitives'
+import { directions, mapEmbed, tel, viber, whatsapp } from '../links'
+import { Button, IconInstagram, IconPhone, IconPin, IconViber, IconWhatsApp } from '../ui/primitives'
 
 export function Contact() {
   return (
-    <section id="kontakt" className="py-[clamp(64px,10vw,150px)]">
+    <section id="kontakt" className="pt-[clamp(64px,10vw,150px)] pb-[clamp(48px,6vw,88px)]">
       <div className="wrap grid gap-8 lg:grid-cols-[1fr_1.500fr] lg:gap-14">
         <div className="flex flex-col">
           <h2 data-title className="display h2 max-w-[12ch]">
@@ -26,8 +26,14 @@ export function Contact() {
                 <IconInstagram /> {BUSINESS.instagramDisplay}
               </a>
             </p>
-            <div className="flex flex-wrap gap-2.5">
-              <Button href={directions} target="_blank" rel="noopener">
+            <div className="grid max-w-[440px] grid-cols-2 gap-2.5">
+              <Button href={whatsapp()} target="_blank" rel="noopener noreferrer" look="whatsapp">
+                <IconWhatsApp /> WhatsApp
+              </Button>
+              <Button href={viber} look="viber">
+                <IconViber /> Viber
+              </Button>
+              <Button href={directions} target="_blank" rel="noopener noreferrer">
                 <IconPin /> Navigacija
               </Button>
               <Button href={tel} look="ghost">
