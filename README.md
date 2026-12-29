@@ -19,14 +19,14 @@ npm run preview  # pregled gotovog sajta
 
 | Podatak | Fajl |
 | --- | --- |
-| Telefon, adresa, boje u studiju | `src/config.ts` |
+| Telefon, Instagram, adresa, boje u studiju | `src/config.ts` |
 | Cijene i dijelovi u kalkulatoru | `src/estimate.ts` |
 | Telefon i adresa za Google (strukturirani podaci) | `index.html` |
 | Partneri | `src/sections/Partners.tsx` |
 | Logo | `src/ui/Logo.tsx`, `public/logo.svg`, `public/favicon.svg` |
 | Slike "prije i poslije" | `public/stills/` |
 
-Telefon `+382 67 000 000` je privremen. Zamijeniti ga u `src/config.ts` i u `index.html` (dva mjesta).
+Telefon se mijenja u `src/config.ts` i u `index.html` (dva mjesta).
 
 ## Forma i slanje emaila
 

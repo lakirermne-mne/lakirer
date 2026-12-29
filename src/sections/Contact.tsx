@@ -1,6 +1,6 @@
 import { BUSINESS } from '../config'
 import { directions, mapEmbed, tel } from '../links'
-import { Button, IconPhone, IconPin } from '../ui/primitives'
+import { Button, IconInstagram, IconPhone, IconPin } from '../ui/primitives'
 
 export function Contact() {
   return (
@@ -21,6 +21,9 @@ export function Contact() {
               </a>
               <a href={`mailto:${BUSINESS.email}`} className="inline-flex min-h-11 items-center text-lg underline decoration-[#5a5d66] underline-offset-4 transition-colors hover:text-paint">
                 {BUSINESS.email}
+              </a>
+              <a href={BUSINESS.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2.5 text-lg transition-colors hover:text-paint">
+                <IconInstagram /> {BUSINESS.instagramDisplay}
               </a>
             </p>
             <div className="flex flex-wrap gap-2.5">
